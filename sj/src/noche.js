@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { Peaton } from './peatones.js?v=20261126192148';
-import { ARMERIAS } from './armerias.js?v=20261126192148';
-import { JOYERIA } from './joyeria.js?v=20261126192148';
+import { Peaton } from './peatones.js?v=20261202185453';
+import { ARMERIAS } from './armerias.js?v=20261202185453';
+import { JOYERIA } from './joyeria.js?v=20261202185453';
 
 const NEON = {
   cantina: { lineas: ['CANTINA', 'LA JACARANDA'], c1: '#ffb347', c2: '#ff5a3a', flecha: true, w: 3.4, h: 1.25 },

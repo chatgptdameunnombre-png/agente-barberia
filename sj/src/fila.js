@@ -1,4 +1,4 @@
-import { Peaton } from './peatones.js?v=20261126192148';
+import { Peaton } from './peatones.js?v=20261202185453';
 
 export class FilaAntro {
   constructor(juego) { this.j = juego; this.gente = []; this.t = 0; }

@@ -37,17 +37,20 @@ export class Fisica {
     RAPIER.init().then(() => this.crear()).catch(e => console.warn('fisica', e));
   }
 
+  estatico(c) {
+    const W = this.mundo;
+    const hy = Math.min(c.h, 40) / 2;
+    const col = W.createCollider(RAPIER.ColliderDesc.cuboid(Math.max(0.05, (c.maxx - c.minx) / 2), hy, Math.max(0.05, (c.maxz - c.minz) / 2)).setTranslation((c.minx + c.maxx) / 2, hy + 0.5, (c.minz + c.maxz) / 2).setFriction(0.7).setCollisionGroups(grupo(MUNDO, 0xffff)), this.suelo);
+    this.estaticos.push({ c: col, x: (c.minx + c.maxx) / 2, z: (c.minz + c.maxz) / 2, r: Math.hypot(c.maxx - c.minx, c.maxz - c.minz) / 2, on: true });
+  }
+
   crear() {
     const W = this.mundo = new RAPIER.World({ x: 0, y: -14, z: 0 });
     W.timestep = PASO;
-    const suelo = W.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, -0.5, 0));
+    const suelo = this.suelo = W.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, -0.5, 0));
     W.createCollider(RAPIER.ColliderDesc.cuboid(4000, 0.5, 4000).setFriction(0.85).setCollisionGroups(grupo(MUNDO, 0xffff)), suelo);
     this.estaticos = [];
-    for (const c of this.j.mundo.cajas) {
-      const hy = Math.min(c.h, 40) / 2;
-      const col = W.createCollider(RAPIER.ColliderDesc.cuboid(Math.max(0.05, (c.maxx - c.minx) / 2), hy, Math.max(0.05, (c.maxz - c.minz) / 2)).setTranslation((c.minx + c.maxx) / 2, hy + 0.5, (c.minz + c.maxz) / 2).setFriction(0.7).setCollisionGroups(grupo(MUNDO, 0xffff)), suelo);
-      this.estaticos.push({ c: col, x: (c.minx + c.maxx) / 2, z: (c.minz + c.maxz) / 2, r: Math.hypot(c.maxx - c.minx, c.maxz - c.minz) / 2, on: true });
-    }
+    for (const c of this.j.mundo.cajas) this.estatico(c);
     for (const B of this.j.ciudad?.bloques || []) {
       W.createCollider(RAPIER.ColliderDesc.cuboid((B.x1 - B.x0) / 2, 0.075, (B.z1 - B.z0) / 2).setTranslation((B.x0 + B.x1) / 2, 0.575, (B.z0 + B.z1) / 2).setFriction(0.8).setCollisionGroups(grupo(MUNDO, 0xffff)), suelo);
     }

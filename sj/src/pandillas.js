@@ -1,5 +1,5 @@
-import { Peaton } from './peatones.js?v=20261126192148';
-import { linea, CALLE, BLOQUES, tipoBloque } from './ciudad.js?v=20261126192148';
+import { Peaton } from './peatones.js?v=20261202185453';
+import { linea, CALLE, BLOQUES, tipoBloque } from './ciudad.js?v=20261202185453';
 
 export class Pandillas {
   constructor(juego) {

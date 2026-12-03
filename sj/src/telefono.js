@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import { Coche, puntoCalleAleatorio } from './vehiculos.js?v=20261126192148';
-import { NEGOCIOS, AUTOS, MEJORAS, COMIDA } from './economia.js?v=20261126192148';
-import { nombreTipo } from './tuneo.js?v=20261126192148';
-import { TIPOS } from './vehiculos.js?v=20261126192148';
-import { glifoSVG } from './iconos.js?v=20261126192148';
-import { TITULOS } from './misiones.js?v=20261126192148';
-import { CONTACTOS } from './contactos.js?v=20261126192148';
-import { SALIDAS } from './trabajos.js?v=20261126192148';
-import { linea } from './ciudad.js?v=20261126192148';
-import { esc } from './partida.js?v=20261126192148';
+import { Coche, puntoCalleAleatorio } from './vehiculos.js?v=20261202185453';
+import { NEGOCIOS, AUTOS, MEJORAS, COMIDA } from './economia.js?v=20261202185453';
+import { nombreTipo } from './tuneo.js?v=20261202185453';
+import { TIPOS } from './vehiculos.js?v=20261202185453';
+import { glifoSVG } from './iconos.js?v=20261202185453';
+import { TITULOS } from './misiones.js?v=20261202185453';
+import { CONTACTOS } from './contactos.js?v=20261202185453';
+import { SALIDAS } from './trabajos.js?v=20261202185453';
+import { linea } from './ciudad.js?v=20261202185453';
+import { esc } from './partida.js?v=20261202185453';
 const tarjeta = o => `<div class="tarjeta ${o.mia ? 'mia' : ''}">${o.src ? `<img src="${o.src}" alt="">` : `<i class="foto" style="${o.img}"></i>`}<div class="cuerpo"><b>${o.titulo}</b><small>${o.desc}</small>${o.barras ? `<div class="barras">${o.barras.map(([n, v]) => `<span><em>${n}</em><i style="--v:${Math.min(1, v) * 100}%"></i></span>`).join('')}</div>` : ''}<div class="pie">${o.mia ? `<em class="sello">${o.sello || 'TUYO'}</em>` : `<button data-accion="${o.accion}" type="button">${o.precio}</button>`}</div></div></div>`;
 
 const dinero = n => '$' + Math.floor(n).toLocaleString('es-MX');

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { linea, CALLE } from './ciudad.js?v=20261126192148';
-import { Coche, nuevaRutaIA, objetivoIA, dirigir } from './vehiculos.js?v=20261126192148';
-import { Peaton } from './peatones.js?v=20261126192148';
+import { linea, CALLE } from './ciudad.js?v=20261202185453';
+import { Coche, nuevaRutaIA, objetivoIA, dirigir } from './vehiculos.js?v=20261202185453';
+import { Peaton } from './peatones.js?v=20261202185453';
 
 const RUTA = [[1, 1], [7, 1], [7, 7], [1, 7]];
 

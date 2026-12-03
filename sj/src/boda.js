@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { Peaton } from './peatones.js?v=20261126192148';
-import { Coche, nuevaRutaIA } from './vehiculos.js?v=20261126192148';
+import { Peaton } from './peatones.js?v=20261202185453';
+import { Coche, nuevaRutaIA } from './vehiculos.js?v=20261202185453';
 
 const VIVAS = ['¡Vivan los novios!', '¡Que se besen!', '¡Felicidades!', '¡Beso, beso, beso!'];
 const al = l => l[Math.random() * l.length | 0];

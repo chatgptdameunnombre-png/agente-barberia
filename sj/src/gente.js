@@ -1,5 +1,5 @@
-import { Realista } from './realista.js?v=20261126192148';
-import { ponerNovia } from './humanos.js?v=20261126192148';
+import { Realista } from './realista.js?v=20261202185453';
+import { ponerNovia } from './humanos.js?v=20261202185453';
 
 const ADORNOS = { novia: ponerNovia };
 

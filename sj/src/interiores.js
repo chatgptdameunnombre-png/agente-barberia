@@ -1,19 +1,19 @@
 import * as THREE from 'three';
-import { animar } from './persona.js?v=20261126192148';
-import { hoja } from './texturas.js?v=20261126192148';
-import { Peaton } from './peatones.js?v=20261126192148';
-import { letrero } from './ciudad.js?v=20261126192148';
-import { crearPersona, ROPA, ESTILOS_PELO, ponerChamarra, sentar } from './persona.js?v=20261126192148';
-import { IMG_ARMAS, ICONO } from './iconos.js?v=20261126192148';
-import { ARTICULOS } from './actividades.js?v=20261126192148';
-import { OUTFITS, cambiarOutfit } from './jugador.js?v=20261126192148';
-import { jugarMaquinita } from './maquinita.js?v=20261126192148';
+import { animar } from './persona.js?v=20261202185453';
+import { hoja } from './texturas.js?v=20261202185453';
+import { Peaton } from './peatones.js?v=20261202185453';
+import { letrero } from './ciudad.js?v=20261202185453';
+import { crearPersona, ROPA, ESTILOS_PELO, ponerChamarra, sentar } from './persona.js?v=20261202185453';
+import { IMG_ARMAS, ICONO } from './iconos.js?v=20261202185453';
+import { ARTICULOS } from './actividades.js?v=20261202185453';
+import { OUTFITS, cambiarOutfit } from './jugador.js?v=20261202185453';
+import { jugarMaquinita } from './maquinita.js?v=20261202185453';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { ARMERIAS, TIPOS_ARMERIA, construirArmeria } from './armerias.js?v=20261126192148';
-import { dormible } from './ligero.js?v=20261126192148';
-import { JOYERIA, construirJoyeria, ARTICULOS_JOYERIA } from './joyeria.js?v=20261126192148';
-import { DECOR, construirCasaInt, animarCasa } from './casa.js?v=20261126192148';
-import { ARMAS } from './jugador.js?v=20261126192148';
+import { ARMERIAS, TIPOS_ARMERIA, construirArmeria } from './armerias.js?v=20261202185453';
+import { dormible } from './ligero.js?v=20261202185453';
+import { JOYERIA, construirJoyeria, ARTICULOS_JOYERIA } from './joyeria.js?v=20261202185453';
+import { DECOR, construirCasaInt, animarCasa } from './casa.js?v=20261202185453';
+import { ARMAS } from './jugador.js?v=20261202185453';
 
 const NOMBRE_LETRERO = ['Abarrotes Doña Lupe', 'Tortillería La Perla', 'Farmacia La Esperanza', 'Birria El Compa', 'Ferretería El Tornillo', 'Panadería La Concha', 'Mariscos El Pacífico', 'Lavandería Burbujas'];
 const ROBABLES = [0, 2, 5, 1, 3, 4, 6];
@@ -47,6 +47,8 @@ const PELO_NOMBRES = { corto: 'Corte clásico', largo: 'Melena larga', rapado: '
 
 function repetir(t, x, y) { const c = t.clone(); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(x, y); c.needsUpdate = true; INT.listo.then(() => { c.needsUpdate = true; }); return c; }
 
+const PEREZOSOS = ['cajero', 'velas', 'parroquianos', 'norteño', 'maquinitas', 'cine', 'cantina', 'arena', 'antro', 'vitrina', 'vitrinas', 'decor'];
+
 export class Interiores {
   constructor(juego) {
     this.j = juego;
@@ -57,7 +59,8 @@ export class Interiores {
     this.luz2 = new THREE.PointLight('#fff0d8', 0, 30, 1.2);
     juego.escena.add(this.luz1, this.luz2);
     this.elegir();
-    this.tiendas.forEach((t, i) => { t.zonas = []; this.construir(t, i); this.puertaFuera(t); });
+    this.construidos = 0;
+    this.tiendas.forEach((t, i) => { t.zonas = []; this.preparar(t, i); this.puertaFuera(t); });
     this.crearCajeros();
   }
 
@@ -312,13 +315,41 @@ export class Interiores {
     return t;
   }
 
-  construir(t, i) {
-    const j = this.j, esc = j.escena, mundo = j.mundo;
+  preparar(t, i) {
     const MED = { casa: [26, 18, 6], cine: [18, 24, 7], armeria: [18, 16, 5], arena: [26, 22, 7], mercado: [28, 24, 7.5], templo: [16, 30, 12], depa: [14, 11, 4] }, med = MED[t.tipo] || [20, 16, 5];
     const [W, L, H] = med;
     const ox = 3000 + (i % 4) * 40, oz = 3000 + Math.floor(i / 4) * 40;
+    const I = t.interior = { i, ox, oz, W, L, H, hecho: false, entrada: new THREE.Vector3(ox, 0, oz + L / 2 - 1.6), salida: new THREE.Vector3(ox, 0, oz + L / 2 - 0.9), mostrador: new THREE.Vector3(ox + W / 2 - 3, 0, oz - L / 2 + 3.2) , sinRed: null };
+    const red = (obj, claves) => {
+      const base = Object.getPrototypeOf(obj), proto = Object.create(base);
+      for (const k of claves) Object.defineProperty(proto, k, {
+        configurable: true,
+        get: () => { if (!I.hecho) { this.asegurar(t); return obj[k]; } return undefined; },
+        set(v) { Object.defineProperty(this, k, { value: v, writable: true, configurable: true, enumerable: true }); }
+      });
+      Object.setPrototypeOf(obj, proto);
+      return () => Object.setPrototypeOf(obj, base);
+    };
+    const q1 = red(I, ['g']), q2 = red(t, PEREZOSOS);
+    I.sinRed = () => { q1(); q2(); I.sinRed = null; };
+  }
+
+  asegurar(t) {
+    const I = t.interior, j = this.j;
+    if (I.hecho) return false;
+    I.hecho = true; this.construidos++;
+    const n0 = j.mundo.cajas.length;
+    this.construir(t, I.i);
+    I.sinRed?.();
+    if (j.fisica?.listo) for (let k = n0; k < j.mundo.cajas.length; k++) j.fisica.estatico(j.mundo.cajas[k]);
+    return true;
+  }
+
+  construir(t, i) {
+    const j = this.j, esc = j.escena, mundo = j.mundo;
+    const { W, L, H, ox, oz } = t.interior;
     const g = dormible(new THREE.Group()); g.position.set(ox, 0, oz); g.visible = false; esc.add(g);
-    t.interior = { g, ox, oz, W, L, H, entrada: new THREE.Vector3(ox, 0, oz + L / 2 - 1.6), salida: new THREE.Vector3(ox, 0, oz + L / 2 - 0.9) };
+    t.interior.g = g;
     const m = (c, extra = {}) => new THREE.MeshLambertMaterial({ color: c, ...extra });
     const caja = (w, h, d, mat, x, y, z, choca = true) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); b.position.set(x, y, z); b.castShadow = false; b.receiveShadow = false; g.add(b); if (choca) mundo.agregar(ox + x - w / 2, oz + z - d / 2, ox + x + w / 2, oz + z + d / 2, y + h / 2); return b; };
     const pisoTex = t.tipo === 'tienda' ? INT[2].textura : null;
@@ -335,7 +366,6 @@ export class Interiores {
     for (const x of W > 16 ? [-W / 3, 0, W / 3] : [-W / 4, W / 4]) for (const z of [-L / 4, L / 4]) caja(1.8, 0.06, 0.4, m('#fff', { emissive: '#fff8e8', emissiveIntensity: 1 }), x, H - 0.04, z, false);
     const aro = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.7, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffc94a', transparent: true, opacity: 0.8 }));
     aro.position.set(0, 0.03, L / 2 - 0.9); g.add(aro);
-    t.interior.mostrador = new THREE.Vector3(ox + W / 2 - 3, 0, oz - L / 2 + 3.2);
     if (t.tipo === 'tienda') {
       const est = m('#fff', { map: INT[0].textura });
       for (const x of [-3.5, 0.3]) {
@@ -823,7 +853,8 @@ export class Interiores {
   entrar(t) {
     const j = this.j, jug = j.jugador;
     this.fundido();
-    for (const x of this.tiendas) x.interior.g.visible = false;
+    this.asegurar(t);
+    for (const x of this.tiendas) if (x.interior.hecho) x.interior.g.visible = false;
     t.interior.g.visible = true;
     for (const q of j.peatones) if (q.enInterior) q.grupo.visible = q.enInterior === t;
     this.dentro = t;

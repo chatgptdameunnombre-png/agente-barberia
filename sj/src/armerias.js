@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { ARTICULOS } from './actividades.js?v=20261126192148';
-import { modeloArma } from './persona.js?v=20261126192148';
-import { letrero } from './ciudad.js?v=20261126192148';
+import { ARTICULOS } from './actividades.js?v=20261202185453';
+import { modeloArma } from './persona.js?v=20261202185453';
+import { letrero } from './ciudad.js?v=20261202185453';
 
 const A = id => ARTICULOS.find(a => a.id === id);
 

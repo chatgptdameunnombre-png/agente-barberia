@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { Coche, nuevaRutaIA, puntoCalleAleatorio } from './vehiculos.js?v=20261126192148';
-import { Peaton } from './peatones.js?v=20261126192148';
-import { Helicoptero } from './helicoptero.js?v=20261126192148';
-import { linea, indiceLinea, LIMITE } from './ciudad.js?v=20261126192148';
+import { Coche, nuevaRutaIA, puntoCalleAleatorio } from './vehiculos.js?v=20261202185453';
+import { Peaton } from './peatones.js?v=20261202185453';
+import { Helicoptero } from './helicoptero.js?v=20261202185453';
+import { linea, indiceLinea, LIMITE } from './ciudad.js?v=20261202185453';
 
 const MAX_COCHES = [0, 2, 3, 4, 6, 7];
 

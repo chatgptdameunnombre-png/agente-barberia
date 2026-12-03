@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { dormible } from './ligero.js?v=20261126192148';
-import { crearPersona, animar, tumbar, levantar, nivelDetalle, sentar, volar } from './persona.js?v=20261126192148';
+import { dormible } from './ligero.js?v=20261202185453';
+import { crearPersona, animar, tumbar, levantar, nivelDetalle, sentar, volar } from './persona.js?v=20261202185453';
 
 const _v = new THREE.Vector3();
 

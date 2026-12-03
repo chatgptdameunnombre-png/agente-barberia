@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { crearHumano } from './humanos.js?v=20261126192148';
+import { crearHumano } from './humanos.js?v=20261202185453';
 
 export class DonChuy {
   constructor(juego) {

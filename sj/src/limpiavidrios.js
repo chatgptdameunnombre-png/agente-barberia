@@ -1,5 +1,5 @@
-import { linea, indiceLinea, LIMITE } from './ciudad.js?v=20261126192148';
-import { Peaton } from './peatones.js?v=20261126192148';
+import { linea, indiceLinea, LIMITE } from './ciudad.js?v=20261202185453';
+import { Peaton } from './peatones.js?v=20261202185453';
 
 const PIDE = ['¿Le limpio el vidrio, jefe?', '¡Se lo dejo como espejo!', 'Nomás una ayudita, patrón.'];
 const GRACIAS = ['¡Gracias, jefe! Que le vaya bonito.', '¡Dios se lo pague!', '¡Ese es mi patrón!'];

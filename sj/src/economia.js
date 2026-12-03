@@ -1,5 +1,5 @@
-import { Coche, puntoCalleAleatorio, TIPOS } from './vehiculos.js?v=20261126192148';
-import { aplicarTuneo, nombreTipo } from './tuneo.js?v=20261126192148';
+import { Coche, puntoCalleAleatorio, TIPOS } from './vehiculos.js?v=20261202185453';
+import { aplicarTuneo, nombreTipo } from './tuneo.js?v=20261202185453';
 
 export const NEGOCIOS = [
   { id: 'depa', nombre: 'Departamento Jacaranda', precio: 6000, renta: 0, desc: 'Tu casa: duerme, cúrate y guarda la partida.' },

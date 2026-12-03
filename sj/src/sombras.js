@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { esCalle } from './ciudad.js?v=20261126192148';
+import { esCalle } from './ciudad.js?v=20261202185453';
 
 export class SombrasContacto {
   constructor(juego, max = 260) {

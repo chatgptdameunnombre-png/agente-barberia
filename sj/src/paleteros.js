@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Peaton } from './peatones.js?v=20261126192148';
+import { Peaton } from './peatones.js?v=20261202185453';
 
 function carrito() {
   const g = new THREE.Group();

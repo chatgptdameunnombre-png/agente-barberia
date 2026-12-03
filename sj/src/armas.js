@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { ARMAS, CATEGORIAS, tieneArma } from './jugador.js?v=20261126192148';
-import { iconoArma, IMG_ARMAS, IMG_ARMAS2 } from './iconos.js?v=20261126192148';
+import { ARMAS, CATEGORIAS, tieneArma } from './jugador.js?v=20261202185453';
+import { iconoArma, IMG_ARMAS, IMG_ARMAS2 } from './iconos.js?v=20261202185453';
 
 export class Rueda {
   constructor(juego) {

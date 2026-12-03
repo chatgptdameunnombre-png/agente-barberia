@@ -1,4 +1,4 @@
-import { Coche, nuevaRutaIA, puntoCalleAleatorio } from './vehiculos.js?v=20261126192148';
+import { Coche, nuevaRutaIA, puntoCalleAleatorio } from './vehiculos.js?v=20261202185453';
 
 export class Eventos {
   constructor(juego) {

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { LIMITE, linea, BLOQUES, CALLE } from './ciudad.js?v=20261126192148';
-import { CALLES_X, CALLES_Z, zona, calle } from './gps.js?v=20261126192148';
-import { dibujarGlifo } from './iconos.js?v=20261126192148';
+import { LIMITE, linea, BLOQUES, CALLE } from './ciudad.js?v=20261202185453';
+import { CALLES_X, CALLES_Z, zona, calle } from './gps.js?v=20261202185453';
+import { dibujarGlifo } from './iconos.js?v=20261202185453';
 
 export const ICONOS = {
   taller: { c: '#ffc94a', t: 'llave', n: 'Taller de Don Chuy' },

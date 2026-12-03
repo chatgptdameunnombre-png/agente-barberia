@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { modelo } from './vehiculos.js?v=20261126192148';
+import { modelo } from './vehiculos.js?v=20261202185453';
 
 const _c = new THREE.Color();
 function teñir(geo, hex) {

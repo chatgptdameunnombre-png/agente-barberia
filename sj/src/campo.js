@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { trocear, lejos } from './ligero.js?v=20261126192148';
+import { trocear, lejos } from './ligero.js?v=20261202185453';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { letrero } from './ciudad.js?v=20261126192148';
-import { alturaCampo, lomas, dentroRegion, RANCHO, PARADOR, PERI, CAMINOS, ANCHO } from './sierradatos.js?v=20261126192148';
-import { VIENTO } from './ciudad.js?v=20261126192148';
+import { letrero } from './ciudad.js?v=20261202185453';
+import { alturaCampo, lomas, dentroRegion, RANCHO, PARADOR, PERI, CAMINOS, ANCHO } from './sierradatos.js?v=20261202185453';
+import { VIENTO } from './ciudad.js?v=20261202185453';
 
 function rng(s) { return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 const _c = new THREE.Color();

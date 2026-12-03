@@ -1,4 +1,4 @@
-import { Coche, puntoCalleAleatorio } from './vehiculos.js?v=20261126192148';
+import { Coche, puntoCalleAleatorio } from './vehiculos.js?v=20261202185453';
 
 export const PEDIDOS = [
   { tipo: 'deportivo', color: '#c8a030', nombre: 'Deportivo dorado', pago: 3500 },
