@@ -42,8 +42,8 @@ var GUION = {
     { n: 10, nombre: 'Quién paga', de: { 4: 'D', 3: 'D' }, lineas: [
       { t: '¿Y cómo gana Brai? Paga el artista, por tener sus obras registradas. [clic] Estamos probando dos formas: por mes, o por obra. Cuál se queda lo van a decidir los propios artistas.' },
     ] },
-    { n: 11, nombre: 'Competencia', de: { 4: 'D', 3: 'D' }, lineas: [
-      { t: 'Ya existen certificados digitales, y algunos son gratis. [clic] Lo nuestro es distinto: vamos en persona, hablamos español, y el comprador queda registrado al reclamar.' },
+    { n: 11, nombre: 'Nuestro diferenciador', de: { 4: 'D', 3: 'D' }, lineas: [
+      { t: 'Ya existen certificados digitales, y algunos también usan NFC. [clic] Nuestro diferenciador es el sello NFC junto con el sistema que hay detrás: la página de cada obra, el registro de su dueño y el panel del artista. En México no encontramos a nadie que lo haga así.' },
     ] },
     { n: 12, nombre: 'Lo que ya existe', de: { 4: 'D', 3: 'A' }, lineas: [
       { t: 'Esto es lo que ya existe hoy. La página, [clic] la ficha de cada obra, y el panel donde el artista ve quién la reclamó. [clic] Hoy todo es con obras de ejemplo, porque todavía no tenemos artistas reales.' },
@@ -69,7 +69,8 @@ var GUION = {
     { p: '¿Ya tienen clientes?', r: 'Todavía no. Ningún artista nos ha pagado. Hoy es un prototipo con obras de ejemplo. El siguiente paso es probarlo con artistas reales.' },
     { p: '¿Por qué no trajeron una obra con su sello?', r: 'Hoy presentamos la idea y la página funcionando. Poner el sello en obras reales es el siguiente paso.' },
     { p: '¿Y si alguien copia el sello?', r: 'El sello de hoy es básico y se puede copiar. Por eso no decimos que es imposible de falsificar: decimos «registrada por el artista». Para engañar a alguien tendrían que copiar el sello y además lograr que el cuadro coincida con las fotos del registro. El siguiente paso es un sello más seguro, el NTAG 424 DNA, que cambia su firma en cada toque.' },
-    { p: '¿Por qué pagarles si hay opciones gratis?', r: 'Las gratis son solo digitales: el artista hace todo solo. Nosotros vamos en persona, registramos la obra con el artista, ponemos el sello y dejamos la tarjeta firmada. Y todo en español.' },
+    { p: 'Otros también usan NFC. ¿Qué los hace distintos?', r: 'Es cierto: Verisart y otros venden sellos NFC. Nuestro diferenciador es el sello junto con el sistema que hay detrás: el comprador reclama la obra con su tarjeta firmada, queda como su dueño y el artista lo ve en su panel. En México no encontramos a nadie que lo haga así para artistas.' },
+    { p: '¿Por qué pagarles si hay opciones gratis?', r: 'Las gratis dan el certificado digital y el artista hace todo solo. Lo nuestro es el sello NFC con todo el sistema detrás: la página de la obra, el registro del dueño y el panel del artista. Además vamos en persona y todo está en español.' },
     { p: '¿Qué pasa si el comprador no reclama la obra?', r: 'Nada se rompe. La obra sigue registrada por el artista y su página funciona igual. Solo dice «Sin reclamar».' },
     { p: '¿Y si el celular no tiene NFC?', r: 'Escanea el QR que va junto al sello, o escribe el código en la página. Son tres puertas a la misma página.' },
     { p: '¿Qué es NFC?', r: 'Es lo mismo que usas para pagar acercando la tarjeta. El celular lee el sello cuando lo acercas, sin instalar ninguna app.' },
