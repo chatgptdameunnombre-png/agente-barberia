@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion del pitch de Brai</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=IBM+Plex+Mono&family=Schibsted+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Una sola columna para leer en el celular: cada lámina con su foto y lo que se dice. Marca de Brai. */
+:root {
+  color-scheme: light;
+  --lienzo: #F6F1EA; --papel: #FFFFFF; --tinta: #2B2622; --suave: #6B625A; --linea: #E5DDCF; --arena: #E9E1D4;
+  --terracota: #A2563D; --alerta: #B3261E;
+  --A: #A2563D; --B: #5E6C52; --C: #8A6A1E; --D: #2F5D62; --T: #2B2622;
+  --titulo: Fraunces, Georgia, 'Times New Roman', serif;
+  --texto: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--lienzo); color: var(--tinta); font-family: var(--texto); font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+main { max-width: 820px; margin: 0 auto; padding: 28px 18px 80px; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 560; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(38px, 9vw, 60px); }
+h2 { font-size: 32px; }
+h3 { font-size: 23px; }
+img { max-width: 100%; display: block; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--terracota); outline-offset: 2px; }
+.rot { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+
+.cabeza { display: flex; align-items: center; gap: 16px; }
+.cabeza img { width: 58px; height: 58px; flex: none; }
+.resumen { color: var(--suave); }
+
+.caja { background: var(--papel); border: 1px solid var(--linea); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.grupo { display: flex; flex-direction: column; gap: 9px; }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.op { min-height: 44px; padding: 8px 18px; border-radius: 99px; border: 1.5px solid var(--linea); background: var(--papel); font-weight: 600; display: inline-flex; align-items: center; gap: 9px; }
+.op[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--lienzo); }
+.op i, .nombre i, .quien i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); flex: none; }
+.nombres { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.nombre { display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 48px; border: 1.5px solid var(--linea); border-radius: 14px; background: var(--lienzo); }
+.nombre input { flex: 1; min-width: 0; border: 0; background: none; font-weight: 600; padding: 8px 0; outline: none; }
+.nombre:focus-within { border-color: var(--terracota); }
+.nombre.fuera { opacity: .5; }
+.nombre.fuera input { text-decoration: line-through; }
+.nombre small { font-family: var(--mono); font-size: 12px; color: var(--suave); white-space: nowrap; }
+.interruptor { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; background: none; border: 0; padding: 0; text-align: left; }
+.interruptor span { width: 50px; height: 30px; border-radius: 99px; background: var(--linea); position: relative; flex: none; transition: background .2s; }
+.interruptor span::after { content: ''; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--papel); box-shadow: 0 1px 3px rgba(43,38,34,.35); transition: transform .2s; }
+.interruptor[aria-pressed="true"] span { background: var(--terracota); }
+.interruptor[aria-pressed="true"] span::after { transform: translateX(20px); }
+.ayuda { font-size: 15px; color: var(--suave); }
+
+.reloj { position: sticky; top: 0; z-index: 5; margin: 0 -18px; padding: 10px 18px; background: rgba(246,241,234,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); display: flex; align-items: center; gap: 12px; }
+.reloj .t { font-family: var(--mono); font-size: 26px; font-variant-numeric: tabular-nums; min-width: 4.2ch; }
+.reloj .t.pasado { color: var(--alerta); }
+.reloj .meta { font-family: var(--mono); font-size: 13px; color: var(--suave); }
+.reloj .barra { flex: 1; height: 8px; border-radius: 8px; background: var(--linea); overflow: hidden; min-width: 30px; }
+.reloj .barra i { display: block; height: 100%; width: 0; background: var(--terracota); border-radius: 8px; }
+.reloj .barra i.pasado { background: var(--alerta); }
+.btn { min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1.5px solid var(--tinta); background: var(--tinta); color: var(--lienzo); font-weight: 600; }
+.btn.claro { background: none; color: var(--tinta); border-color: var(--linea); }
+
+.reparto { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.reparto div { border-left: 5px solid var(--c); background: var(--papel); border-radius: 0 14px 14px 0; padding: 12px 14px; }
+.reparto b { display: block; }
+.reparto span { font-size: 15px; color: var(--suave); }
+
+.laminas { display: flex; flex-direction: column; gap: 14px; }
+.pase { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--c); padding: 8px 2px 0; }
+.pase::after { content: ''; flex: 1; height: 2px; background: var(--c); opacity: .35; }
+.lam { background: var(--papel); border: 1px solid var(--linea); border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: 240px 1fr; }
+.lam .foto { background: var(--arena); padding: 12px; }
+.lam .foto img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.lam .cuerpo { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lam header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.lam header .rot { margin-left: auto; }
+.linea { border-left: 5px solid var(--c); padding: 4px 0 4px 14px; display: flex; flex-direction: column; gap: 4px; border-radius: 2px; }
+.quien { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+.dicho { font-size: 20px; line-height: 1.45; max-width: 62ch; }
+.clic { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 8px 1px 7px; margin: 0 2px; border-radius: 99px; background: var(--arena); color: var(--suave); vertical-align: 2px; white-space: nowrap; }
+.clic::before { content: ''; border-left: 7px solid var(--terracota); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.accion { font-size: 16px; color: var(--suave); font-style: italic; }
+.viendo .linea:not(.mia) { opacity: .42; }
+.viendo .linea.mia { background: color-mix(in srgb, var(--c) 9%, transparent); padding: 10px 12px 10px 14px; border-radius: 2px 12px 12px 2px; }
+.linea.tapada { cursor: pointer; }
+.linea.tapada .dicho { filter: blur(7px); user-select: none; -webkit-user-select: none; }
+.linea.tapada .quien::after { content: 'Toca para ver'; color: var(--suave); letter-spacing: .04em; text-transform: none; }
+
+.preguntas { display: flex; flex-direction: column; gap: 10px; }
+.preg { background: var(--papel); border: 1px solid var(--linea); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.preg p { max-width: 65ch; }
+.preg.tapada p { filter: blur(7px); cursor: pointer; user-select: none; -webkit-user-select: none; }
+.lista { display: flex; flex-direction: column; gap: 10px; padding: 0; list-style: none; counter-reset: paso; }
+.lista li { counter-increment: paso; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.lista li::before { content: counter(paso); font-family: var(--mono); font-size: 15px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--arena); }
+.enlaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+.enlaces a { display: flex; flex-direction: column; gap: 3px; background: var(--papel); border: 1px solid var(--linea); border-radius: 16px; padding: 14px 16px; color: inherit; text-decoration: none; min-width: 0; }
+.enlaces a:hover { border-color: var(--terracota); }
+.enlaces b { color: var(--terracota); text-decoration: underline; text-underline-offset: 3px; }
+.enlaces code { font-family: var(--mono); font-size: 13px; color: var(--suave); overflow-wrap: anywhere; }
+.enlaces span { font-size: 15px; color: var(--suave); }
+.fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.aviso { font-size: 15px; color: var(--suave); min-height: 1.5em; }
+
+@media (max-width: 640px) {
+  .lam { grid-template-columns: 1fr; }
+  .lam .foto { padding: 0; }
+  .lam .foto img { border-radius: 0; }
+  .dicho { font-size: 19px; }
+  .reloj .meta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="cabeza">
+    <img src="isotipo.svg" alt="">
+    <div>
+      <p class="rot">Brai · Business Shark 8°</p>
+      <h1>Guion del pitch</h1>
+    </div>
+  </div>
+  <p class="resumen" id="resumen"></p>
+
+  <section class="caja" aria-label="Ajustes del guion">
+    <div class="grupo">
+      <p class="rot" id="r-cuantos">¿Cuántos presentan?</p>
+      <div class="opciones" role="group" aria-labelledby="r-cuantos">
+        <button class="op" id="son-4" type="button">Somos 4</button>
+        <button class="op" id="son-3" type="button">Somos 3</button>
+      </div>
+    </div>
+    <div class="grupo">
+      <p class="rot">Nombres del equipo</p>
+      <div class="nombres" id="nombres"></div>
+      <p class="ayuda">Escriban su nombre. Se guarda solo en este celular o computadora.</p>
+    </div>
+    <div class="grupo">
+      <p class="rot" id="r-yo">¿Quién eres?</p>
+      <div class="opciones" id="yo" role="group" aria-labelledby="r-yo"></div>
+    </div>
+    <button class="interruptor" id="ensayo" type="button" aria-pressed="false"><span></span>Modo ensayo: tapar mis líneas hasta tocarlas</button>
+  </section>
+
+  <div class="reloj" aria-label="Cronómetro">
+    <span class="t" id="tiempo">0:00</span>
+    <span class="meta">de 5:00</span>
+    <span class="barra"><i id="barra"></i></span>
+    <button class="btn" id="arranca" type="button">Iniciar</button>
+    <button class="btn claro" id="cero" type="button">Reiniciar</button>
+  </div>
+
+  <section class="grupo" aria-label="Reparto">
+    <h2>Quién dice qué</h2>
+    <div class="reparto" id="reparto"></div>
+  </section>
+
+  <section class="grupo">
+    <div class="fila">
+      <h2>El guion</h2>
+      <button class="btn claro" id="copiar" type="button">Copiar guion</button>
+    </div>
+    <p class="aviso" id="aviso" role="status">La marca «clic» dice cuándo apretar la flecha.</p>
+    <div class="laminas" id="laminas"></div>
+  </section>
+
+  <section class="grupo">
+    <div class="fila">
+      <h2>Si el jurado pregunta</h2>
+      <button class="btn claro" id="tapar-r" type="button" aria-pressed="false">Tapar respuestas</button>
+    </div>
+    <div class="preguntas" id="preguntas"></div>
+  </section>
+
+  <section class="grupo">
+    <h2>Enlaces a la mano</h2>
+    <div class="enlaces" id="enlaces"></div>
+  </section>
+
+  <section class="grupo">
+    <h2>Antes de entrar</h2>
+    <ol class="lista" id="antes"></ol>
+  </section>
+</main>
+
+<script src="guion.js"></script>
+<script>
+(function () {
+  var G = GUION
+  var ORDEN = ['A', 'B', 'C', 'D']
+  var est = { n: 4, nombres: {}, yo: '', ensayo: false }
+  try { var g = JSON.parse(localStorage.getItem('brai-guion') || 'null'); if (g) for (var k in g) est[k] = g[k] } catch (e) {}
+  ORDEN.forEach(function (k) { if (!est.nombres[k]) est.nombres[k] = G.personas[k] })
+  var vistas = {}, sinResp = false
+
+  function guarda() { try { localStorage.setItem('brai-guion', JSON.stringify(est)) } catch (e) {} }
+  function $(id) { return document.getElementById(id) }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+  function nombre(k) { return k === 'T' ? 'Todos' : (est.nombres[k] || G.personas[k]) }
+  function presentes() { return ORDEN.filter(function (k) { return est.n === 4 || k !== G.falta }) }
+  function quien(lam, l) { return l.q || lam.de[est.n] }
+  function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2) }
+  function dura(l) {
+    if (l.acc) return l.seg || 0
+    var limpio = l.t.replace(/\[clic\]/g, ' ')
+    var palabras = limpio.trim().split(/\s+/).length
+    var clics = (l.t.match(/\[clic\]/g) || []).length
+    return palabras / 2.3 + clics * 1.2 + 1
+  }
+
+  function pintaAjustes() {
+    $('son-4').setAttribute('aria-pressed', est.n === 4)
+    $('son-3').setAttribute('aria-pressed', est.n === 3)
+    $('nombres').innerHTML = ORDEN.map(function (k) {
+      var fuera = est.n === 3 && k === G.falta
+      return '<label class="nombre' + (fuera ? ' fuera' : '') + '" style="--c:var(--' + k + ')"><i></i><input id="nom-' + k + '" data-k="' + k + '" value="' + esc(est.nombres[k]) + '" maxlength="18" autocomplete="off" aria-label="Nombre de la persona ' + k + '">' + (fuera ? '<small>no va</small>' : '') + '</label>'
+    }).join('')
+    if (est.yo && presentes().indexOf(est.yo) < 0) est.yo = ''
+    $('yo').innerHTML = '<button class="op" type="button" data-yo="" aria-pressed="' + (est.yo === '') + '">Todos</button>' + presentes().map(function (k) {
+      return '<button class="op" type="button" data-yo="' + k + '" aria-pressed="' + (est.yo === k) + '" style="--c:var(--' + k + ')"><i></i>' + esc(nombre(k)) + '</button>'
+    }).join('')
+    $('ensayo').setAttribute('aria-pressed', est.ensayo)
+  }
+
+  function pintaGuion() {
+    var total = 0, por = {}, lams = {}, html = '', antes = null
+    G.laminas.forEach(function (lam) {
+      var d = lam.de[est.n], inicio = total
+      if (d !== antes) html += '<p class="pase" style="--c:var(--' + d + ')">' + (antes ? 'Pasa a ' : 'Abre ') + esc(nombre(d)) + '</p>'
+      antes = d
+      ;(lams[d] = lams[d] || []).push(lam.n)
+      var clics = 0
+      var lineas = lam.lineas.map(function (l, i) {
+        var q = quien(lam, l), s = dura(l)
+        total += s
+        if (q !== 'T') por[q] = (por[q] || 0) + s
+        if (l.acc) return '<p class="accion">' + esc(l.acc) + '</p>'
+        clics += (l.t.match(/\[clic\]/g) || []).length
+        var mia = est.yo ? (q === est.yo || q === 'T') : true
+        var id = lam.n + '-' + i
+        var tapada = est.ensayo && mia && !vistas[id]
+        return '<div class="linea' + (mia ? ' mia' : '') + (tapada ? ' tapada' : '') + '" data-id="' + id + '" style="--c:var(--' + q + ')"' + (tapada ? ' tabindex="0" role="button" aria-label="Ver la línea de ' + esc(nombre(q)) + '"' : '') + '><span class="quien"><i></i>' + esc(nombre(q)) + '</span><p class="dicho">' + esc(l.t).replace(/\[clic\]/g, '<span class="clic">clic</span>') + '</p></div>'
+      }).join('')
+      html += '<article class="lam"><div class="foto"><img src="laminas/' + ('0' + lam.n).slice(-2) + '.jpg" alt="Lámina ' + lam.n + ': ' + esc(lam.nombre) + '" loading="lazy" width="640" height="360"></div><div class="cuerpo"><header><h3>' + lam.n + '. ' + esc(lam.nombre) + '</h3><span class="rot">' + mmss(inicio) + (clics ? ' · ' + clics + (clics === 1 ? ' clic' : ' clics') : '') + '</span></header>' + lineas + '</div></article>'
+    })
+    $('laminas').innerHTML = html
+    $('laminas').className = 'laminas' + (est.yo ? ' viendo' : '')
+    $('resumen').textContent = G.minutos + ' minutos, ' + G.laminas.length + ' láminas, ' + est.n + ' personas. Dicho con calma dura cerca de ' + mmss(total) + '.'
+    $('reparto').innerHTML = presentes().map(function (k) {
+      var ls = lams[k] || []
+      return '<div style="--c:var(--' + k + ')"><b>' + esc(nombre(k)) + '</b><span>Láminas ' + rangos(ls) + ' · ' + mmss(por[k] || 0) + ' hablando</span></div>'
+    }).join('')
+  }
+  function rangos(ns) {
+    var out = [], i = 0
+    while (i < ns.length) { var j = i; while (ns[j + 1] === ns[j] + 1) j++; out.push(i === j ? ns[i] : ns[i] + ' a ' + ns[j]); i = j + 1 }
+    return out.join(' y ')
+  }
+  function pintaPreguntas() {
+    $('preguntas').innerHTML = G.preguntas.map(function (x, i) {
+      return '<div class="preg' + (sinResp ? ' tapada' : '') + '" data-i="' + i + '"><h3>' + esc(x.p) + '</h3><p>' + esc(x.r) + '</p></div>'
+    }).join('')
+    $('tapar-r').textContent = sinResp ? 'Ver respuestas' : 'Tapar respuestas'
+    $('tapar-r').setAttribute('aria-pressed', sinResp)
+  }
+  function todo() { pintaAjustes(); pintaGuion() }
+
+  $('son-4').onclick = function () { est.n = 4; vistas = {}; guarda(); todo() }
+  $('son-3').onclick = function () { est.n = 3; vistas = {}; guarda(); todo() }
+  $('nombres').addEventListener('input', function (e) {
+    var k = e.target.dataset.k
+    if (!k) return
+    est.nombres[k] = e.target.value.trim() || G.personas[k]
+    guarda()
+    document.querySelectorAll('#yo [data-yo="' + k + '"]').forEach(function (b) { b.lastChild.textContent = nombre(k) })
+    pintaGuion()
+  })
+  $('yo').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-yo]')
+    if (!b) return
+    est.yo = b.dataset.yo; vistas = {}; guarda(); todo()
+  })
+  $('ensayo').onclick = function () { est.ensayo = !est.ensayo; vistas = {}; guarda(); todo() }
+  function destapa(e) {
+    var l = e.target.closest('.linea.tapada')
+    if (!l || (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ')) return
+    e.preventDefault()
+    vistas[l.dataset.id] = true
+    l.classList.remove('tapada'); l.removeAttribute('tabindex'); l.removeAttribute('role'); l.removeAttribute('aria-label')
+  }
+  $('laminas').addEventListener('click', destapa)
+  $('laminas').addEventListener('keydown', destapa)
+  $('tapar-r').onclick = function () { sinResp = !sinResp; pintaPreguntas() }
+  $('preguntas').addEventListener('click', function (e) { var p = e.target.closest('.preg.tapada'); if (p) p.classList.remove('tapada') })
+
+  $('copiar').onclick = function () {
+    var txt = 'GUION DEL PITCH DE BRAI (' + est.n + ' personas, ' + G.minutos + ' minutos)\n'
+    G.laminas.forEach(function (lam) {
+      txt += '\n' + lam.n + '. ' + lam.nombre.toUpperCase() + '\n'
+      lam.lineas.forEach(function (l) { txt += l.acc ? '(' + l.acc + ')\n' : nombre(quien(lam, l)) + ': ' + l.t.replace(/\[clic\]/g, '(clic)') + '\n' })
+    })
+    var fin = function (ok) { $('aviso').textContent = ok ? 'Guion copiado. Pégalo donde quieras.' : 'No se pudo copiar aquí. Selecciona el texto y cópialo a mano.' }
+    try { navigator.clipboard.writeText(txt).then(function () { fin(true) }, function () { fin(false) }) } catch (e) { fin(false) }
+  }
+
+  var t0 = null, acumulado = 0, tic = null, META = G.minutos * 60
+  function reloj() {
+    var s = acumulado + (t0 ? (Date.now() - t0) / 1000 : 0)
+    $('tiempo').textContent = mmss(Math.floor(s))
+    $('tiempo').classList.toggle('pasado', s > META)
+    $('barra').style.width = Math.min(100, s / META * 100) + '%'
+    $('barra').classList.toggle('pasado', s > META)
+  }
+  $('arranca').onclick = function () {
+    if (t0) { acumulado += (Date.now() - t0) / 1000; t0 = null; clearInterval(tic); this.textContent = 'Seguir' }
+    else { t0 = Date.now(); tic = setInterval(reloj, 250); this.textContent = 'Pausar' }
+    reloj()
+  }
+  $('cero').onclick = function () { t0 = null; acumulado = 0; clearInterval(tic); $('arranca').textContent = 'Iniciar'; reloj() }
+
+  $('enlaces').innerHTML = G.enlaces.map(function (x) { return '<a href="' + esc(x.u) + '" target="_blank" rel="noopener"><b>' + esc(x.t) + '</b><code>' + esc(x.u.replace('https://', '')) + '</code><span>' + esc(x.n) + '</span></a>' }).join('')
+  $('antes').innerHTML = G.antes.map(function (x) { return '<li><span>' + esc(x) + '</span></li>' }).join('')
+  todo(); pintaPreguntas()
+})()
+</script>
+</body>
+</html>
