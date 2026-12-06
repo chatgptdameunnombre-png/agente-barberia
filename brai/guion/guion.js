@@ -48,10 +48,8 @@ var GUION = {
     { n: 12, nombre: 'Lo que ya existe', de: { 4: 'D', 3: 'A' }, lineas: [
       { t: 'Esto es lo que ya existe hoy. La página, [clic] la ficha de cada obra, y el panel donde el artista ve quién la reclamó. [clic] Hoy todo es con obras de ejemplo, porque todavía no tenemos artistas reales.' },
     ] },
-    { n: 13, nombre: 'La petición', de: { 4: 'A', 3: 'A' }, lineas: [
-      { t: 'Tiburones, hoy Brai es un prototipo que ya funciona. [clic] Lo que pedimos es su pase a la Expo, para probarlo con 3 artistas reales.' },
-    ] },
-    { n: 14, nombre: 'Cierre', de: { 4: 'A', 3: 'A' }, lineas: [
+    { n: 13, nombre: 'Cierre', de: { 4: 'A', 3: 'A' }, lineas: [
+      { t: 'Tiburones, hoy Brai es un prototipo que ya funciona. El siguiente paso es probarlo con artistas reales.' },
       { t: 'Somos Brai.' },
       { q: 'T', t: 'Cada obra sabe de dónde viene.' },
     ] },
@@ -68,8 +66,8 @@ var GUION = {
   preguntas: [
     { p: '¿Cuánto cuesta? ¿Cuánto van a cobrar?', r: 'Hoy solo damos un número, porque es el único real: 100 sellos por 252.97 pesos, 2.53 cada uno. Los demás costos y el precio los estamos sacando con cotizaciones y entrevistas. Preferimos no decir un número que no podamos comprobar.' },
     { p: '¿Cómo van a ganar dinero?', r: 'Paga el artista por tener sus obras registradas. Estamos probando dos formas: una mensualidad o un pago por obra. Las entrevistas con artistas deciden cuál se queda.' },
-    { p: '¿Ya tienen clientes?', r: 'Todavía no. Ningún artista nos ha pagado. Hoy es un prototipo con obras de ejemplo. Por eso pedimos la Expo: para probarlo con 3 artistas reales.' },
-    { p: '¿Por qué no trajeron una obra con su sello?', r: 'Hoy presentamos la idea y la página funcionando. Poner el sello en obras reales es justo lo que queremos probar en la Expo, con 3 artistas.' },
+    { p: '¿Ya tienen clientes?', r: 'Todavía no. Ningún artista nos ha pagado. Hoy es un prototipo con obras de ejemplo. El siguiente paso es probarlo con artistas reales.' },
+    { p: '¿Por qué no trajeron una obra con su sello?', r: 'Hoy presentamos la idea y la página funcionando. Poner el sello en obras reales es el siguiente paso.' },
     { p: '¿Y si alguien copia el sello?', r: 'El sello de hoy es básico y se puede copiar. Por eso no decimos que es imposible de falsificar: decimos «registrada por el artista». Para engañar a alguien tendrían que copiar el sello y además lograr que el cuadro coincida con las fotos del registro. El siguiente paso es un sello más seguro, el NTAG 424 DNA, que cambia su firma en cada toque.' },
     { p: '¿Por qué pagarles si hay opciones gratis?', r: 'Las gratis son solo digitales: el artista hace todo solo. Nosotros vamos en persona, registramos la obra con el artista, ponemos el sello y dejamos la tarjeta firmada. Y todo en español.' },
     { p: '¿Qué pasa si el comprador no reclama la obra?', r: 'Nada se rompe. La obra sigue registrada por el artista y su página funciona igual. Solo dice «Sin reclamar».' },
