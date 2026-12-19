@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es-MX" data-estilo="kiki" data-cielo="noche" data-luz="noche" data-tono="verde">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bambú, la app para entrenar, comer mejor, leer y cuidar tu dinero</title>
+<meta name="description" content="Bambú es una app donde llevas el control de todo y compites por quién lo hace mejor: ejercicio, comida, dinero, pendientes y tiempo en redes. Gratis y sin anuncios.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b1c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Bambú. Lo que repites echa raíces.">
+<meta property="og:description" content="Llevas el control de todo y compites por quién lo hace mejor. Gratis y sin anuncios.">
+<link rel="icon" href="assets/icono-kiki.svg" id="icono">
+<link rel="apple-touch-icon" href="assets/icono-kiki-192.png">
+<link rel="preload" href="assets/fuentes/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css?v=20261218200947">
+<link rel="stylesheet" href="css/estilos.css?v=20261218200947">
+<link rel="stylesheet" href="css/detalles.css?v=20261218200947">
+<link rel="stylesheet" href="css/portada.css?v=20261218200947">
+<link rel="stylesheet" href="css/mini.css?v=20261218200947">
+<script>
+(function () {
+  var r = document.documentElement, e = new URLSearchParams(location.search).get('estilo')
+  try { if (/^(kiki|gael|mini)$/.test(e)) localStorage.setItem('bambu.landing.estilo', e); e = e || localStorage.getItem('bambu.landing.estilo') } catch (x) { void 0 }
+  if (e === 'gael' || e === 'mini') r.dataset.estilo = e
+  var n = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null
+  if (n && n.type === 'reload' && 'scrollRestoration' in history) {
+    history.scrollRestoration = 'manual'
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+    var sube = function () { scrollTo({ top: 0, behavior: 'instant' }) }
+    addEventListener('DOMContentLoaded', sube)
+    addEventListener('load', function () { sube(); setTimeout(function () { if (!r.classList.contains('paso')) sube(); history.scrollRestoration = 'auto' }, 60) })
+  }
+  r.classList.add('con-js')
+  setTimeout(function () { if (!window.BAMBU_LISTO) r.classList.remove('con-js') }, 4000)
+})()
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/arte.js?v=20261218200947" defer></script>
+<script src="js/app.js?v=20261218200947" defer></script>
+</head>
+<body>
+
+<div class="cielo" aria-hidden="true">
+  <i class="capa c-noche"></i><i class="capa c-alba"></i><i class="capa c-manana"></i><i class="capa c-dia"></i><i class="capa c-ocaso"></i>
+  <div class="estrellas"></div>
+  <div class="astro sol"><i class="rayos"></i></div>
+  <div class="astro luna"></div>
+  <svg class="loma lejos" viewBox="0 0 1600 420" preserveAspectRatio="none"><path d="M0 210C160 120 330 110 520 180S880 270 1060 170 1430 90 1600 160V420H0Z"/></svg>
+  <div class="bosque"></div>
+  <svg class="loma medio" viewBox="0 0 1600 420" preserveAspectRatio="none"><path d="M0 240C210 170 360 260 590 250S960 130 1180 190 1480 280 1600 230V420H0Z"/></svg>
+  <svg class="loma cerca" viewBox="0 0 1600 420" preserveAspectRatio="none"><path d="M0 300C240 250 470 190 800 190S1370 250 1600 300V420H0Z"/></svg>
+</div>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Bambú, ir al inicio">
+    <img class="solo-k" src="assets/logo-kiki.svg" width="152" height="44" alt="">
+    <img class="solo-g" src="assets/logo-gael.svg" width="169" height="42" alt="">
+    <img class="marca-icono solo-k" src="assets/icono-kiki.svg" width="40" height="40" alt="">
+    <img class="marca-icono solo-g" src="assets/icono-gael.svg" width="40" height="40" alt="">
+  </a>
+  <div class="cambio" role="radiogroup" aria-label="Estilo de Bambú">
+    <i class="cambio-marca" aria-hidden="true"></i>
+    <button type="button" role="radio" aria-checked="true" data-pon="kiki"><img src="assets/icono-kiki.svg" width="26" height="26" alt="">Kiki</button>
+    <button type="button" role="radio" aria-checked="false" data-pon="gael"><img src="assets/icono-gael.svg" width="26" height="26" alt="">Gael</button>
+    <button type="button" role="radio" aria-checked="false" data-pon="mini"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#0d1410"/><path d="M13 21v-6.200m0-2v-5.800M13 9c0-2.200 1.600-4 4.400-4C17.400 7.400 15.600 9 13 9" fill="none" stroke="#5fe786" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Mini</button>
+  </div>
+  <a class="boton chico" data-abrir href="https://tuagentedeia.com/bambu/">Abrir</a>
+</header>
+
+<nav class="cana" aria-label="Secciones">
+</nav>
+
+<div class="guia" id="guia"><button type="button" class="brote" aria-label="Brote"></button></div>
+<div class="guia-dice"><p class="globo" id="guia-dice"></p></div>
+
+<main>
+
+<section class="tramo portada nace" id="inicio" data-cielo="noche" data-nombre-hora="Despierta" data-tono="verde">
+  <div class="escenario">
+  <div class="vivos solo-kiki" aria-hidden="true"></div>
+  <div class="portada-k solo-k">
+    <h1><svg class="logo-kiki" viewBox="0 0 1300 376.500" role="img" aria-label="bambú" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lk-h" x1=".4" y1="1" x2=".65" y2="0"><stop offset="0" stop-color="#0f9a3d"/><stop offset=".4" stop-color="#25c454"/><stop offset="1" stop-color="#3be26a"/></linearGradient><linearGradient id="lk-v" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="376"><stop offset="0" class="lk-a"/><stop offset="1" class="lk-b"/></linearGradient></defs><g class="lk-g"><path class="lk-letra" style="--i:0" fill-rule="evenodd" d="M3 92C3 65 19 50 47 50C76 50 92 65 92 92L92 157C108 143 128 136 152 136C216 136 258 184 258 255C258 327 216 374 152 374C124 374 101 365 86 348C81 364 69 372 47 372C19 372 4 357 4 330ZM91 255C91 225.4 109.3 204 134.5 204C159.7 204 178 225.4 178 255C178 284.6 159.7 306 134.5 306C109.3 306 91 284.6 91 255Z"/></g><g class="lk-g"><path class="lk-letra" style="--i:1" fill-rule="evenodd" d="M284 199C284 165 325 143 378 143C445 143 480 178 480 242L480 318C489 322 494 331 494 344C494 360 484 369 466 369L438 369C423 369 414 362 409 349C395 365 372 373 344 373C297 373 268 346 268 305C268 264 297 244 350 238C386 234 404 230 404 215C404 203 393 197 377 197C361 197 352 203 346 213C340 223 331 228 317 228C297 228 284 217 284 199ZM404 270C392 274 383 275 374 277C355 281 346 287 346 300C346 312 355 319 371 319C392 319 404 305 404 284Z"/></g><g class="lk-g"><path class="lk-letra" style="--i:2" fill-rule="evenodd" d="M507 184C507 159 521 145 546 145C566 145 579 153 584 169C596 153 613 144 637 144C662 144 681 153 692 170C704 153 724 144 750 144C798 144 822 173 822 228L822 329C822 355 809 368 784 368C759 368 746 355 746 329L746 245C746 227 739 217 725 217C711 217 704 227 704 245L704 329C704 355 691 368 666 368C641 368 628 355 628 329L628 245C628 226 621 216 606 216C591 216 584 226 584 245L584 329C584 355 571 368 546 368C521 368 507 355 507 329Z"/></g><g class="lk-g"><path class="lk-letra" style="--i:3" fill-rule="evenodd" d="M840 97C840 70 855 55 882 55C909 55 924 70 924 97L924 160C938 149 956 143 976 143C1032 143 1068 188 1068 259C1068 329 1032 373 975 373C951 373 931 366 915 351C910 364 900 370 882 370C855 370 840 355 840 328ZM919.5 259C919.5 230.0 935.7 209 958 209C980.3 209 996.5 230.0 996.5 259C996.5 288.0 980.3 309 958 309C935.7 309 919.5 288.0 919.5 259Z"/></g><g class="lk-g"><path class="lk-letra" style="--i:4" fill-rule="evenodd" d="M1080 185C1080 159 1095 145 1120 145C1145 145 1160 159 1160 185L1160 254C1160 285 1170 300 1188 300C1207 300 1217 285 1217 254L1217 181C1217 155 1231 141 1257 141C1283 141 1297 155 1297 181L1297 329C1297 356 1283 370 1258 370C1241 370 1231 363 1226 350C1213 366 1195 374 1173 374C1115 374 1080 337 1080 274Z"/><path class="lk-hoja" fill="url(#lk-h)" d="M1113 129C1119 58 1180 5 1247 1C1251 1 1253 3 1252 7C1245 80 1194 131 1121 131C1116 131 1113 132 1113 129Z"/></g></svg></h1>
+    <p class="lema solo-mini">Lo que repites echa raíces.</p>
+    <a class="boton solo-mini" data-abrir href="https://tuagentedeia.com/bambu/">Abrir Bambú</a>
+  </div>
+  <div class="portada-g solo-g">
+    <img class="nombre-grande" src="assets/logo-gael.svg" width="402" height="100" alt="Bambú">
+    <h1>Mide cuánto das, <em>no cuánto produces.</em></h1>
+    <a class="boton" data-abrir href="https://tuagentedeia.com/bambu/">Abrir Bambú</a>
+  </div>
+  <div class="actor">
+    <div class="disco solo-g" aria-hidden="true">
+      <svg class="anillos" viewBox="0 0 400 400"><g fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(-90 200 200)"><circle class="riel" cx="200" cy="200" r="188"/><circle class="riel" cx="200" cy="200" r="170"/><circle class="riel" cx="200" cy="200" r="152"/><circle class="aro cuerpo" pathLength="100" cx="200" cy="200" r="188"/><circle class="aro mente" pathLength="100" cx="200" cy="200" r="170"/><circle class="aro alma" pathLength="100" cx="200" cy="200" r="152"/></g></svg>
+      <i class="esfera"></i>
+    </div>
+    <button type="button" class="brote" id="brote-inicio" aria-label="Despertar a Brote"></button>
+    <p class="globo" id="globo" aria-live="polite">Tócalo para despertarlo</p>
+  </div>
+  <div class="suelo solo-kiki" aria-hidden="true"><svg class="pasto" preserveAspectRatio="none"></svg><i></i></div>
+  </div>
+</section>
+
+<section class="tramo frase" id="que-es" data-dice="Hola, soy Brote." data-animo="feliz" data-cielo="manana" data-luz="dia" data-tono="verde">
+  <p class="frase-texto" data-palabras><strong>Bambú es una app.</strong> Aquí llevas el control de todo <em>y compites por quién lo hace mejor.</em></p>
+  <p class="frase-baja" data-sube>Tu ejercicio, tu comida, tu dinero, tus pendientes y tu tiempo en redes, en un solo lugar. Gratis, en iPhone y Android.</p>
+</section>
+
+<section class="tramo alto" id="como" data-dice="Yo te guío." data-animo="feliz" data-cielo="manana" data-luz="dia" data-tono="verde" style="--largo:290">
+  <div class="fijo escena">
+    <div class="texto">
+      <h2 data-sube>Aquí <em>registras todo.</em></h2>
+      <p class="bajada">Eliges qué llevar y solo aparece eso. Abajo te explicamos cada parte.</p>
+      <ul class="todo" id="todo">
+        <li style="--c:#1cb0f6"><a href="#entrena"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5M7 7v10M17 7v10M20 9.5v5M7 12h10"/></svg></i><b>Ejercicio</b></a></li>
+        <li style="--c:#ff9600"><a href="#comida"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a3 3 0 0 0 6 0V3M9 12v9M9 3v5"/><path d="M18 21V3c-2.4 1.6-3 5-3 9h3"/></svg></i><b>Comida</b></a></li>
+        <li style="--c:#ce82ff"><a href="#pantallas"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.8h2"/></svg></i><b>Redes</b></a></li>
+        <li style="--c:#37cb69"><a href="#finanzas"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M14.6 9.4c-.6-.8-1.5-1.2-2.6-1.2-1.5 0-2.5.8-2.5 1.9s1 1.6 2.5 1.9 2.6.8 2.6 2-1.1 1.9-2.6 1.9c-1.2 0-2.2-.4-2.7-1.3M12 6.6v10.8"/></svg></i><b>Dinero</b></a></li>
+        <li style="--c:#ffc800"><a href="#mente" data-f="0.12"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5ZM12 6.5v13"/></svg></i><b>Lectura</b></a></li>
+        <li style="--c:#4f9dff"><a href="#mente" data-f="0.48"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6.500 1.700 1.700L9 5M4 13l1.700 1.700L9 11.500M13 7h7M13 13.500h7M13 19.500h7M5 19.500h3"/></svg></i><b>Tareas</b></a></li>
+        <li style="--c:#2fd0b5"><a href="#mente" data-f="0.84"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.600"/><path d="m8.200 12.400 2.600 2.600 5-5.400"/></svg></i><b>Hábitos</b></a></li>
+        <li style="--c:#ff6f59"><a href="#garmin"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.800"/><path d="M9.300 6.800 10 3h4l.7 3.800M9.300 17.200 10 21h4l.7-3.800M12 9.500V12l1.700 1.200"/></svg></i><b>Garmin</b></a></li>
+      </ul>
+    </div>
+    <div class="tel camara guiada" id="guiada" data-paso="0" role="img" aria-label="Tu día se va llenando con lo que registras y al cumplirlo ganas minutos, racha y puntos">
+      <div class="cm cm-dia"><header><p><b>Hoy</b><small id="cm-van">0 de 8</small></p><span><i id="cm-barra"></i></span></header><div class="cm-rollo"><ul><li style="--c:#1cb0f6"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5M7 7v10M17 7v10M20 9.5v5M7 12h10"/></svg></i><b>10 lagartijas</b><small>Con cámara</small></li><li style="--c:#ff9600"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a3 3 0 0 0 6 0V3M9 12v9M9 3v5"/><path d="M18 21V3c-2.4 1.6-3 5-3 9h3"/></svg></i><b>Desayuno</b><small>379 kcal</small></li><li style="--c:#ce82ff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.8h2"/></svg></i><b>Instagram</b><small>5 min</small></li><li style="--c:#37cb69"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M14.6 9.4c-.6-.8-1.5-1.2-2.6-1.2-1.5 0-2.5.8-2.5 1.9s1 1.6 2.5 1.9 2.6.8 2.6 2-1.1 1.9-2.6 1.9c-1.2 0-2.2-.4-2.7-1.3M12 6.6v10.8"/></svg></i><b>Gastaste $85</b><small>Comida</small></li><li style="--c:#ffc800"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5ZM12 6.5v13"/></svg></i><b>Leíste</b><small>5 min</small></li><li style="--c:#4f9dff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6.500 1.700 1.700L9 5M4 13l1.700 1.700L9 11.500M13 7h7M13 13.500h7M13 19.500h7M5 19.500h3"/></svg></i><b>Entregar reporte</b><small>Lista</small></li><li style="--c:#2fd0b5"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.600"/><path d="m8.200 12.400 2.600 2.600 5-5.400"/></svg></i><b>Tender la cama</b><small>Cumplido</small></li><li style="--c:#ff6f59"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.800"/><path d="M9.300 6.800 10 3h4l.7 3.800M9.300 17.200 10 21h4l.7-3.800M12 9.500V12l1.700 1.200"/></svg></i><b>Corriste</b><small>5.2 km</small></li></ul></div></div>
+      <div class="cm cm-gana"><p>Y esto te ganas</p><ul><li class="azul"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.8h2"/></svg></i><p><b>+25 min</b><small>para tus redes</small></p></li><li class="brasa"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 3.2 5 5 5 10a5 5 0 0 1-10 0c0-1.8.8-3 1.8-3.9.2 1.3.8 2 1.6 2.3C10 8.5 10.6 5.5 12 3Z"/></svg></i><p><b>24 días</b><small>seguidos</small></p></li><li class="oro"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0ZM7.5 5.5H4c0 2.8 1.2 4.6 3.8 5M16.5 5.5H20c0 2.8-1.2 4.6-3.8 5M12 13.5V18M8.5 20h7"/></svg></i><p><b>2.º lugar</b><small>entre tus amigos</small></p></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="tramo alto" id="entrena" data-dice="Yo cuento. Tú baja." data-animo="animo" data-cielo="manana" data-luz="dia" data-nombre-hora="Entrena" data-tono="azul" style="--largo:350">
+  <div class="fijo escena">
+    <div class="texto">
+      <p class="cinta">Entrena</p>
+      <h2 data-sube>Haz ejercicio, <em>la cámara lo mide.</em></h2>
+      <ol class="pasos" id="e-pasos">
+        <li class="on"><b>Sigue tu rutina o elige tú</b><span>Más de 50 ejercicios: lagartijas, dominadas, piernas, abdomen y aguantes.</span></li>
+        <li><b>Recarga el teléfono</b><span>A unos 2 metros, donde se te vea todo el cuerpo.</span></li>
+        <li><b>Entrena y te va contando</b><span>Te dice cada número en voz alta. Si no bajas completo, no cuenta.</span></li>
+        <li><b>Queda guardado</b><span>Con sello de cámara y minutos para tus redes.</span></li>
+      </ol>
+      <p class="nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm2 0h6V7a3 3 0 0 0-6 0Z"/></svg><span>El video no sale de tu teléfono. <a class="enlace" href="privacidad.html#lo-que-nunca-guardamos">Privacidad</a></span></p>
+    </div>
+    <div class="tel camara" id="camara">
+      <div class="cam-fondo" aria-hidden="true"></div>
+      <svg viewBox="0 0 390 844" role="img" aria-label="Una persona hace ejercicio y la cámara cuenta cada repetición"><g class="cam-cuerpo"><path class="cam-barra" d="M96 214H318"/><g class="cuerpo-sombra"></g><g class="cuerpo-linea"></g><g class="cuerpo-punto"></g></g><path class="cam-marco" d="M44 190V150H84M306 150H346V190M346 640V680H306M84 680H44V640"/></svg>
+      <div class="cam-elige" aria-hidden="true"><small>Elige tu ejercicio</small><p id="cam-elige"><b class="on">Lagartijas</b><b>Dominadas</b><b>Plancha</b><b>Sentadillas</b></p><i></i><i></i><i></i><i></i></div>
+      <div class="cam-num"><b id="cam-num">0</b><span id="cam-falta">Meta 4 · faltan 4</span></div>
+      <div class="cam-min" id="cam-min"><b>+0 min</b><span>de redes · 4 = 1 min</span></div>
+      <div class="cam-vara" aria-hidden="true"><i id="cam-vara"></i><span id="cam-pct">0%</span></div>
+      <p class="cam-voz" id="cam-voz">Lagartijas</p>
+      <div class="cam-listo"><p><b>4 sentadillas</b><small>Guardado en tu día</small></p><span class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 15 4l3.800-.3.9 3.700 3 2.300-1.600 3.500.9 3.800-3.600 1.400-1.800 3.400-3.800-.7L9 23.200l-2.600-2.900-3.800-.5-.1-3.900L0 12.900l2.400-3-.1-3.900 3.800-.8L8 1.800Z"/><path class="pal" d="m7.500 12.400 3 3 6-6.400"/></svg><span>Con cámara</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tramo alto" id="comida" data-dice="Yo sumo." data-animo="feliz" data-cielo="manana" data-luz="dia" data-nombre-hora="Come bien" data-tono="oro" style="--largo:270">
+  <div class="fijo escena invertida">
+    <div class="texto">
+      <p class="cinta">Comida</p>
+      <h2 data-sube>Anota tu comida <em>en segundos.</em></h2>
+      <ol class="pasos" id="d-pasos">
+        <li class="on"><b>Elige lo que comiste</b><span>Búscalo en la lista, mídelo con tu mano o copia la etiqueta.</span></li>
+        <li><b>La cuenta se hace sola</b><span>Calorías y proteína de todo tu plato.</span></li>
+        <li><b>Ve cuánto te falta</b><span>Tu meta sale de tu peso, tu estatura y lo que buscas.</span></li>
+      </ol>
+    </div>
+    <div class="tel camara guiada" id="plato" data-paso="0" role="img" aria-label="Eliges huevo, tortilla y plátano, Bambú suma la proteína y ves cuánta te falta en el día"><div class="fz-todo"><div class="fz-caja">
+      <div class="fz fz-come"><p>¿Qué comiste?</p><div class="fz-pest"><b class="on">Buscar</b><b>A ojo</b><b>Etiqueta</b></div><ul><li><p><b>Huevo</b><small>2 piezas</small></p><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i></li><li><p><b>Tortilla</b><small>2 piezas</small></p><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i></li><li><p><b>Plátano</b><small>1 pieza</small></p><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i></li></ul></div>
+      <div class="fz fz-cuenta"><svg class="fz-plato" viewBox="0 0 240 240" aria-hidden="true"><circle class="pl-a" cx="120" cy="120" r="112"/><circle class="pl-b" cx="120" cy="120" r="84"/><g class="pl-va"><g transform="rotate(-14 150 92)"><circle cx="150" cy="92" r="43" fill="#f3d08a"/><circle cx="150" cy="92" r="43" fill="none" stroke="#e0b565" stroke-width="5"/><g fill="#d9a552"><circle cx="136" cy="80" r="5"/><circle cx="162" cy="74" r="4"/><circle cx="160" cy="103" r="6"/><circle cx="138" cy="108" r="4"/></g></g></g><g class="pl-va"><path d="M62 92c10-18 34-18 44-5 9 11 22 15 19 33-2 14-17 13-24 23-8 12-27 14-36 2-7-9-17-9-18-24-1-12 9-17 15-29Z" fill="#fffaf0"/><circle cx="87" cy="114" r="15.500" fill="#ffb52e"/><path d="M79 108c2-4 6-6 10-5" fill="none" stroke="#ffe09a" stroke-width="4" stroke-linecap="round"/></g><g class="pl-va"><path d="M104 186c30 10 66-4 76-36 2-6 11-5 11 2-1 34-36 62-80 52-10-2-16-22-7-18Z" fill="#ffd43b"/><path d="M112 193c30 5 60-9 73-36" fill="none" stroke="#dfae17" stroke-width="4" stroke-linecap="round"/><path d="M180 150c1-5 3-8 7-9" fill="none" stroke="#7a5a1b" stroke-width="7" stroke-linecap="round"/></g></svg><div class="fz-dos"><p><small>Calorías</small><b id="pl-kcal">0</b></p><p><small>Proteína</small><b id="pl-prot">0 g</b></p></div></div>
+      <div class="fz fz-falta"><div class="fz-aro"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/><circle class="va" cx="60" cy="60" r="50" pathLength="1"/></svg><p><b id="aro-n">17 g</b><small>de 122 g de proteína</small></p></div><ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i><b>Desayuno</b></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i><b>Comida</b></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i><b>Cena</b></li></ul><em id="aro-falta">Te faltan 105 g</em></div>
+    </div></div></div>
+  </div>
+</section>
+
+<section class="tramo alto" id="pantallas" data-dice="Tu tiempo lo cuido yo." data-animo="feliz" data-cielo="dia" data-luz="dia" data-nombre-hora="Cuida tu tiempo" data-tono="azul" style="--largo:310">
+  <div class="fijo escena">
+    <div class="texto">
+      <p class="cinta">Tiempo de pantalla</p>
+      <h2 data-sube>Se acaba tu hora, <em>se cierran tus redes.</em></h2>
+      <ol class="pasos" id="pasos">
+        <li class="on"><b>Empiezas con 60 minutos de redes</b><span>Tú eliges cuántos: de cero a dos horas al día.</span></li>
+        <li><b>Se acaban y se cierra</b><span>Abres Instagram y tu iPhone te regresa a Bambú.</span></li>
+        <li><b>Te mueves y ganas más</b><span>Diez lagartijas frente a la cámara son cinco minutos.</span></li>
+        <li><b>Abres solo un rato</b><span>5, 10, 15 o 30 minutos. Si sales antes, lo que sobra vuelve.</span></li>
+      </ol>
+    </div>
+    <div class="tel cortina" id="cortina" role="img" aria-label="Instagram se cierra con una cortina de bambú y se abre al hacer lagartijas">
+      <div class="ct-app"><header><span class="app-ico ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><i></i></header><div class="ct-feed"><article><p><i></i><i></i></p><i></i><i></i></article><article><p><i></i><i></i></p><i></i><i></i></article><article><p><i></i><i></i></p><i></i><i></i></article><article><p><i></i><i></i></p><i></i><i></i></article><article><p><i></i><i></i></p><i></i><i></i></article><article><p><i></i><i></i></p><i></i><i></i></article></div></div>
+      <div class="ct-canas"><i style="--i:2"></i><i style="--i:5"></i><i style="--i:0"></i><i style="--i:6"></i><i style="--i:3"></i><i style="--i:1"></i><i style="--i:4"></i></div>
+      <div class="ct-aviso" id="ct-aviso"><span class="ct-candado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm2 0h6V7a3 3 0 0 0-6 0Z"/></svg></span><b id="ct-titulo">Se acabó tu tiempo</b><p><strong id="ct-reps">0</strong> lagartijas</p><small id="ct-gana">Haz 10 y abre 5 minutos</small></div>
+      <p class="ct-tiempo"><b id="ct-min">60</b> <span id="ct-que">min para hoy</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="tramo prueba-juego" id="redes" data-dice="Pruébalo, toca el botón." data-animo="feliz" data-cielo="dia" data-luz="dia" data-tono="oro">
+  <div class="centro chico"><h2 data-sube>Haz la prueba: <em>muévete y abre tus redes.</em></h2></div>
+  <div class="juego tarjeta" id="juego">
+    <div class="juego-mando">
+      <div class="fichas" role="radiogroup" aria-label="Ejercicio">
+        <button type="button" role="radio" aria-checked="true" data-ej="lagartijas">Lagartijas</button>
+        <button type="button" role="radio" aria-checked="false" data-ej="sentadillas">Sentadillas</button>
+        <button type="button" role="radio" aria-checked="false" data-ej="dominadas">Dominadas</button>
+        <button type="button" role="radio" aria-checked="false" data-ej="plancha">Plancha</button>
+      </div>
+      <p class="tasa" id="tasa">2 lagartijas = 1 minuto</p>
+      <div class="minutos"><b id="min">0</b><span>min ganados</span></div>
+      <button type="button" class="boton grande" id="haz">Haz 10</button>
+    </div>
+    <div class="juego-apps" aria-live="polite">
+      <div class="app" data-min="5"><span class="app-ico ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><b>Instagram</b><small>5 min</small></div>
+      <div class="app" data-min="10"><span class="app-ico tt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span><b>TikTok</b><small>10 min</small></div>
+      <div class="app" data-min="15"><span class="app-ico yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><b>YouTube</b><small>15 min</small></div>
+      <img class="tallo" src="assets/tallo/silbato.webp" width="600" height="600" alt="" loading="lazy">
+    </div>
+    <div class="vara"><i id="vara"></i></div>
+  </div>
+  <p class="pie-nota">El candado de apps funciona en iPhone, con Atajos.</p>
+</section>
+
+<section class="tramo alto" id="finanzas" data-dice="Sin sorpresas." data-animo="feliz" data-cielo="dia" data-luz="dia" data-nombre-hora="Tu dinero" data-tono="verde" style="--largo:310">
+  <div class="fijo escena">
+    <div class="texto">
+      <p class="cinta">Tu dinero</p>
+      <h2 data-sube>Mira en qué <em>se va tu dinero.</em></h2>
+      <ol class="pasos" id="f-pasos">
+        <li class="on"><b>Anota lo que gastas</b><span>Cuánto fue y en qué. Lo que pagas cada mes se anota solo.</span></li>
+        <li><b>Mira tu mes completo</b><span>Qué entró, qué salió y cuánto se llevó cada cosa.</span></li>
+        <li><b>Ponle un tope</b><span>Decides cuánto gastar y ves cuánto te queda.</span></li>
+        <li><b>Ahorra para algo</b><span>Pones tu meta y ves cuánto te falta. También anotas quién te debe.</span></li>
+      </ol>
+      <p class="nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm2 0h6V7a3 3 0 0 0-6 0Z"/></svg><span>No se conecta a tu banco. <a class="enlace" href="privacidad.html#lo-que-necesita-tu-permiso-expreso">Privacidad</a></span></p>
+    </div>
+    <div class="tel camara guiada" id="cartera" data-paso="0" role="img" aria-label="Anotas un gasto, ves en qué se fue tu mes, pones un tope a la comida y juntas para una bici"><div class="fz-todo">
+      <div class="fz-saldo"><p><small class="solo-k">Finanzas</small><small class="solo-g">Entre 2 cuentas</small><b>Tienes <span id="fz-saldo">$21,773</span></b></p><i class="fz-menos">-$85</i></div>
+      <div class="fz-caja">
+        <div class="fz fz-anota"><p class="fz-monto"><small>$</small><b id="fz-monto">0</b><i></i></p><ul><li style="--c:#8bd450"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a3 3 0 0 0 6 0V3M9 12v9M9 3v5"/><path d="M18 21V3c-2.4 1.6-3 5-3 9h3"/></svg><b>Comida</b></li><li style="--c:#c47ddb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1.2 12.5H4.8ZM9 10.5v-4a3 3 0 0 1 6 0v4"/></svg><b>Súper</b></li><li style="--c:#4fc3d9"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 17v3M16 17v3M8.5 14h.1M15.500 14h.1"/></svg><b>Transporte</b></li><li style="--c:#e24f8b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3.2a2 2 0 0 0 0 3.6V17H4v-3.2a2 2 0 0 0 0-3.6ZM14.500 7v10"/></svg><b>Salidas</b></li></ul><span class="fz-boton"><b>Anotar gasto</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8.5-9"/></svg>Anotado</b></span></div>
+        <div class="fz fz-mes"><p>Diciembre</p><div class="fz-dos"><p><small>Entró</small><b>$9,500</b></p><p><small>Salió</small><b id="fz-salio">$0</b></p></div><ul><li style="--c:#8bd450"><p><b>Comida</b><span>$0</span></p><i><u></u></i></li><li style="--c:#e24f8b"><p><b>Salidas</b><span>$0</span></p><i><u></u></i></li><li style="--c:#c47ddb"><p><b>Súper</b><span>$0</span></p><i><u></u></i></li><li style="--c:#4fc3d9"><p><b>Transporte</b><span>$0</span></p><i><u></u></i></li></ul></div>
+        <div class="fz fz-tope"><p>Tus topes</p><ul><li><b>Comida</b><p><strong>$0</strong><small>de $1,000</small></p><i><u></u></i><em></em></li><li><b>Salidas</b><p><strong>$0</strong><small>de $800</small></p><i><u></u></i><em></em></li></ul></div>
+        <div class="fz fz-meta"><svg class="fz-bici" viewBox="0 0 122 78" aria-hidden="true"><g class="bici-base"><circle cx="26" cy="52" r="20" pathLength="1"/><circle cx="96" cy="52" r="20" pathLength="1"/><path pathLength="1" d="M26 52H61L82 26H46L26 52"/><path pathLength="1" d="M61 52 42 15M35 15H50"/><path pathLength="1" d="M96 52 79 13H90"/></g><g class="bici-va"><circle cx="26" cy="52" r="20" pathLength="1"/><circle cx="96" cy="52" r="20" pathLength="1"/><path pathLength="1" d="M26 52H61L82 26H46L26 52"/><path pathLength="1" d="M61 52 42 15M35 15H50"/><path pathLength="1" d="M96 52 79 13H90"/></g></svg><p><b>Bici nueva</b><strong id="fz-pct">57%</strong></p><i><u></u></i><small id="fz-falta">Te faltan $3,400</small></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="tramo alto" id="mente" data-dice="Paso a paso." data-animo="feliz" data-cielo="dia" data-luz="dia" data-nombre-hora="Ordena tu día" data-tono="azul" style="--largo:290">
+  <div class="fijo escena invertida">
+    <div class="texto">
+      <p class="cinta">Tu día</p>
+      <h2 data-sube>Lectura, tareas <em>y hábitos.</em></h2>
+      <ol class="pasos" id="m-pasos">
+        <li class="on"><b>Lectura</b><span>Con cronómetro o anotado a mano. Cinco minutos ya cuentan.</span></li>
+        <li><b>Tareas</b><span>Escribes tus pendientes, para hoy o para otro día, y los tachas.</span></li>
+        <li><b>Hábitos</b><span>Tomar agua, tender la cama, dormir a tu hora. Un toque y listo.</span></li>
+      </ol>
+    </div>
+    <div class="tel camara guiada" id="agenda" data-paso="0" role="img" aria-label="Lees cinco minutos, tachas tus tareas y marcas tus hábitos"><div class="fz-todo"><div class="fz-caja">
+      <div class="fz fz-lee"><svg class="fz-libro" viewBox="0 0 200 140" aria-hidden="true"><path class="lb-a" d="M100 24C78 10 44 8 12 14v104c32-5 66-2 88 12 22-14 56-17 88-12V14c-32-6-66-4-88 10Z"/><path class="lb-b" d="M100 24v106M30 38c18-2 36 0 52 7M30 60c18-2 36 0 52 7M30 82c18-2 36 0 52 7M118 45c16-7 34-9 52-7M118 67c16-7 34-9 52-7M118 89c16-7 34-9 52-7"/><path class="lb-c" d="M100 24c12-12 30-18 52-20v92c-22 2-40 12-52 34Z"/></svg><p class="fz-crono"><b id="lee-t">0:00</b></p><i><u></u></i><span class="fz-boton"><b>Leyendo</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg>Ya cuenta</b></span></div>
+      <div class="fz fz-hacer"><div class="fz-saldo"><p><small>Tareas</small><b id="hacer-n">3 pendientes</b></p></div><ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i><b><span>Entregar el reporte</span></b></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i><b><span>Comprar fruta</span></b></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i><b><span>Llamar a mi mamá</span></b></li></ul></div>
+      <div class="fz fz-habitos"><p>Tus hábitos</p><ul><li style="--c:#ff9600"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-9M3 15h18v3M21 15v-2a3 3 0 0 0-3-3h-7v5M7 12.500h.1"/></svg><b>Tender la cama</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i></li><li style="--c:#1cb0f6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3 3.800 5.500 6.700 5.500 10a5.500 5.500 0 0 1-11 0c0-3.300 2.500-6.200 5.500-10Z"/></svg><b>Tomar agua</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i></li><li style="--c:#37cb69"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.500" cy="5" r="2"/><path d="M4 20l6-4 3-6.500M13 9.500 7 8 4.500 11M13 9.500l4 4 3.500-1M10 16l5 4"/></svg><b>Estirar</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i></li><li style="--c:#ce82ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.600 4 7 7 0 0 0 20 14.500Z"/></svg><b>Dormir a mi hora</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.500 4 4 8.500-9"/></svg></i></li></ul></div>
+    </div></div></div>
+  </div>
+</section>
+
+<section class="tramo alto" id="garmin" data-dice="Desde la muñeca también." data-animo="animo" data-cielo="ocaso" data-nombre-hora="Conecta tu Garmin" data-tono="brasa" style="--largo:330">
+  <div class="fijo escena">
+    <div class="texto">
+      <p class="cinta">Tu reloj</p>
+      <h2 data-sube>Conecta tu Garmin <em>y registra desde ahí.</em></h2>
+      <ol class="pasos" id="g-pasos">
+        <li class="on"><b>Tu rutina en la muñeca</b><span>Haces la serie, marcas Hecho y queda anotada.</span></li>
+        <li><b>Palomea tus hábitos</b><span>Uno por uno, sin sacar el teléfono.</span></li>
+        <li><b>Anota un gasto</b><span>Pones cuánto fue y de dónde salió.</span></li>
+        <li><b>Sal a correr</b><span>Al terminar te llegan el tiempo, la distancia y el ritmo. También la bici y las caminatas.</span></li>
+      </ol>
+      <p class="nota prueba">En pruebas con Garmin Forerunner 170</p>
+    </div>
+    <div class="muneca" id="muneca">
+      <svg class="vuelta" viewBox="0 0 600 600" aria-hidden="true"><path class="ruta-riel" d="M300 34C430 20 548 92 566 214S540 330 560 412 470 570 356 560 250 586 160 540 30 440 46 330 20 210 92 128 200 44 300 34Z"/><path class="ruta" id="ruta" pathLength="1" d="M300 34C430 20 548 92 566 214S540 330 560 412 470 570 356 560 250 586 160 540 30 440 46 330 20 210 92 128 200 44 300 34Z"/><circle class="ruta-punto" id="punto" r="13" cx="300" cy="34"/></svg>
+      <div class="reloj"><i class="correa arriba"></i><i class="correa abajo"></i><i class="boton-reloj b1"></i><i class="boton-reloj b2"></i><i class="boton-reloj b3"></i>
+        <div class="reloj-caja" role="img" aria-label="Bambú en un reloj Garmin: rutina, hábitos, gastos y carrera"><div class="rj rj-serie on"><svg class="rj-aro" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93"/><circle class="va" cx="100" cy="100" r="93" pathLength="1"/></svg><small id="r-serie">Serie 2 de 3</small><b>Lagartijas</b><p><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></i><strong id="r-reps">12</strong><i class="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></i></p><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.600 4.600L19 7.500"/></svg>Hecho</em></div><div class="rj rj-habitos"><svg class="rj-aro" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93"/><circle class="va" cx="100" cy="100" r="93" pathLength="1"/></svg><small id="r-habitos">Hábitos, 1 de 4</small><ul><li class="on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.600 4.600L19 7.500"/></svg></i><b>Inglés</b></li><li class="toca"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.600 4.600L19 7.500"/></svg></i><b>Estiramiento</b></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.600 4.600L19 7.500"/></svg></i><b>Leer</b></li></ul></div><div class="rj rj-gasto"><svg class="rj-aro" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93"/><circle class="va" cx="100" cy="100" r="93" pathLength="1"/></svg><small>Nuevo gasto</small><p><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></i><strong id="r-gasto">$120</strong><i class="mas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></i></p><b id="r-cuenta">¿Cuánto fue?</b><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.600 4.600L19 7.500"/></svg><span id="r-sigue">Siguiente</span></em></div><div class="cara-corre"><small>Correr</small><b id="r-km">0.00</b><small>km</small><b class="t" id="r-tiempo">0:00</b></div></div>
+      </div>
+      <div class="llego tarjeta" id="llego"><img class="solo-k" src="assets/icono-kiki.svg" width="46" height="46" alt=""><img class="solo-g" src="assets/icono-gael.svg" width="46" height="46" alt=""><p><b id="ll-que">Lagartijas</b><small id="ll-dato">12 repeticiones</small></p><span class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 15 4l3.800-.3.9 3.700 3 2.300-1.600 3.500.9 3.800-3.600 1.400-1.800 3.400-3.800-.7L9 23.200l-2.600-2.900-3.800-.5-.1-3.900L0 12.900l2.400-3-.1-3.900 3.800-.8L8 1.800Z"/><path class="pal" d="m7.500 12.400 3 3 6-6.400"/></svg><span id="ll-sello">Desde el reloj</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tramo alto" id="amigos" data-dice="A ver quién gana." data-animo="orgulloso" data-cielo="noche" data-nombre-hora="Compite" data-tono="cielo" style="--largo:240">
+  <div class="fijo escena invertida">
+    <div class="texto">
+      <p class="cinta">Compite</p>
+      <h2 data-sube>Gánale a <em>los tuyos.</em></h2>
+      <p class="bajada">Agregas a tus amigos y cumplir tu día da puntos. Cada lunes empiezan de cero. Lo que midió la cámara o tu Garmin lleva sello.</p>
+    </div>
+    <div class="liga tarjeta" id="liga">
+      <header><b>Liga de la semana</b><span id="liga-hoy">hoy 0 de 6</span></header>
+      <ol>
+        <li data-u="vale" data-p="22"><i class="lugar"></i><span class="cara"><img class="solo-k" src="assets/monstruos/1.svg" alt="" loading="lazy"><b class="solo-g">V</b></span><span class="quien"><b>Vale</b><small class="medido">90% medido</small></span><span class="pts"><b>22</b> pts</span></li>
+        <li data-u="tono" data-p="19"><i class="lugar"></i><span class="cara"><img class="solo-k" src="assets/monstruos/2.svg" alt="" loading="lazy"><b class="solo-g">T</b></span><span class="quien"><b>Toño</b><small class="medido">55% medido</small></span><span class="pts"><b>19</b> pts</span></li>
+        <li data-u="tu" data-p="17" class="tu"><i class="lugar"></i><span class="cara"><img class="solo-k" src="assets/monstruos/0.svg" alt="" loading="lazy"><b class="solo-g">T</b></span><span class="quien"><b>Tú</b><small class="medido">100% medido</small></span><span class="pts"><b>17</b> pts</span></li>
+        <li data-u="majo" data-p="13"><i class="lugar"></i><span class="cara"><img class="solo-k" src="assets/monstruos/3.svg" alt="" loading="lazy"><b class="solo-g">M</b></span><span class="quien"><b>Majo</b><small class="medido">75% medido</small></span><span class="pts"><b>13</b> pts</span></li>
+      </ol>
+      <p class="liga-frase" id="liga-frase">Te faltan 2 puntos para alcanzar a Toño.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tramo alto" id="racha" data-dice="Un mal día lo tiene cualquiera." data-animo="animo" data-cielo="noche" data-nombre-hora="Tu racha" data-tono="brasa" style="--largo:240">
+  <div class="fijo rachas">
+    <div class="centro">
+      <p class="cinta">Tu racha</p>
+      <h2 data-sube>Un mal día <em>no te la quita.</em></h2>
+      <p class="bajada">Tu racha son los días seguidos que cumples. <span class="solo-k">Cuenta si haces el 80%</span><span class="solo-g">Cuenta si cierras un anillo</span> y cada semana se te perdona uno.</p>
+    </div>
+    <div class="racha-cuenta"><svg class="fuego" viewBox="0 0 32 32" aria-hidden="true"><path class="fa" d="M16 3c.9 3.6 5.3 6.1 7.3 9.6 3.2 5.6.2 15.9-7.3 15.9S5.5 18.4 8.7 12.6c.9-1.6 2.2-2.7 3-4.1.5 1.7 1.3 2.6 2.3 3.1C13.6 8.8 14.4 5.6 16 3Z"/><path class="fb" d="M16 15.5c.8 2 3.6 3.2 3.6 6.3A3.6 3.6 0 0 1 16 25.5a3.6 3.6 0 0 1-3.6-3.7c0-1.8 1-2.9 1.900-3.800.3.9.8 1.400 1.300 1.700-.1-1.600.1-2.900.4-4.200Z"/></svg><b id="racha-n">0</b><p><span>días seguidos</span><small id="racha-dia">Hoy empiezas</small></p></div>
+    <div class="dias" id="dias" aria-hidden="true"></div>
+    <ul class="cartas" id="cartas"><li data-d="7"><b>7 días</b><span>Semana de fuego</span></li><li data-d="30"><b>30 días</b><span>Mes imparable</span></li><li data-d="100"><b>100 días</b><span>Leyenda viva</span></li></ul>
+  </div>
+</section>
+
+<section class="tramo resto" id="dia" data-dice="Todo lo tuyo, en orden." data-animo="feliz" data-cielo="noche" data-nombre-hora="Por dentro" data-tono="verde">
+  <div class="centro chico"><h2 data-sube>Así se ve <em>por dentro.</em></h2></div>
+  <div class="fila solo-k">
+    <figure><div class="tel"><img src="assets/kiki/hoy.webp" width="640" height="1385" alt="Pantalla de Hoy con el camino del día" loading="lazy"></div><figcaption><b>Hoy</b>Qué sigue y cuánto te falta.</figcaption></figure>
+    <figure><div class="tel"><img src="assets/kiki/comida.webp" width="640" height="1385" alt="Pantalla de Comida con calorías y proteína" loading="lazy"></div><figcaption><b>Comida</b>Cuánto llevas y cuánto te queda.</figcaption></figure>
+    <figure><div class="tel"><img src="assets/kiki/tareas.webp" width="640" height="1385" alt="Pantalla de Tareas con tres pendientes" loading="lazy"></div><figcaption><b>Tareas</b>Cada una suma.</figcaption></figure>
+    <figure><div class="tel"><img src="assets/kiki/entrenar.webp" width="640" height="1385" alt="Pantalla de Entrenar con la rutina de hoy" loading="lazy"></div><figcaption><b>Rutina</b>Qué ejercicio toca cada día.</figcaption></figure>
+    <figure><div class="tel"><img src="assets/kiki/lectura.webp" width="640" height="1385" alt="Pantalla de Lectura con los días seguidos" loading="lazy"></div><figcaption><b>Lectura</b>Cinco minutos ya cuentan.</figcaption></figure>
+    <figure><div class="tel"><img src="assets/kiki/finanzas.webp" width="640" height="1385" alt="Pantalla de Finanzas con cuentas y saldo" loading="lazy"></div><figcaption><b>Finanzas</b>Cuentas, gastos y deudas.</figcaption></figure>
+  </div>
+  <div class="fila solo-g">
+    <figure><div class="tel"><img src="assets/gael/hoy.webp" width="640" height="1385" alt="Pantalla de Hoy con tres anillos" loading="lazy"></div><figcaption><b>Hoy</b>Tres anillos: cuerpo, mente y hábitos.</figcaption></figure>
+    <figure><div class="tel"><img src="assets/gael/comida.webp" width="640" height="1385" alt="Pantalla de Comida con proteína y porciones" loading="lazy"></div><figcaption><b>Comida</b>Proteína, fruta y lo que falta.</figcaption></figure>
+    <figure><div class="tel"><img src="assets/gael/tareas.webp" width="640" height="1385" alt="Pantalla de Tareas que pregunta cuál es tu sapo" loading="lazy"></div><figcaption><b>Tareas</b>Empieza por tu sapo, la más difícil.</figcaption></figure>
+    <figure><div class="tel"><img src="assets/gael/lectura.webp" width="640" height="1385" alt="Pantalla de Lectura con 24 días leyendo" loading="lazy"></div><figcaption><b>Lectura</b>Los días que llevas, sin huecos.</figcaption></figure>
+    <figure><div class="tel"><img src="assets/gael/entrenar.webp" width="640" height="1385" alt="Pantalla de Entrenar con la rutina de hoy" loading="lazy"></div><figcaption><b>Rutina</b>Qué ejercicio toca cada día.</figcaption></figure>
+    <figure><div class="tel"><img src="assets/gael/finanzas.webp" width="640" height="1385" alt="Pantalla de Finanzas con lo que entró y salió" loading="lazy"></div><figcaption><b>Finanzas</b>Qué entró y qué salió.</figcaption></figure>
+  </div>
+  <ul class="tambien">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15ZM10 21h4"/></svg><p><b>Avisos</b>A la hora que elijas. Nunca de 10 de la noche a 7 de la mañana.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="7" height="7" rx="2"/><rect x="13.500" y="3.500" width="7" height="7" rx="2"/><rect x="3.500" y="13.500" width="17" height="7" rx="2"/></svg><p><b>Widget</b>Tu racha y tus minutos sin abrir nada. En iPhone.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M5 4h13l-3 4 3 4H5"/></svg><p><b>Retos</b>Retas a un amigo y tiene dos días para contestar.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11a7 7 0 0 1 14 0v9l-2.400-2-2.300 2-2.300-2-2.300 2-2.300-2ZM9.500 11v.1M14.500 11v.1"/></svg><p><b>Jefe de la semana</b>Un monstruo por semana. Entrenar, leer y caminar le quitan vida.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M9.500 2.500h5"/></svg><p><b>Versión corta</b>De 15 o 30 minutos cuando no te alcanza el día.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10M12 14C12 9 9 6.500 4 6.500 4 11.500 7 14 12 14ZM12 10c0-4 2.500-6.500 7.500-6.500C19.500 8 17 10 12 10Z"/></svg><p><b>Jardín y niveles</b>Cada día que cumples sale una planta y subes de nivel.</p></li>
+  </ul>
+</section>
+
+<section class="tramo" id="dudas" data-dice="Pregunta lo que quieras." data-animo="feliz" data-cielo="noche" data-tono="verde">
+  <div class="centro"><h2 data-sube>Lo que todos <em>preguntan.</em></h2></div>
+  <div class="preguntas">
+    <details><summary>¿Cuánto cuesta?</summary><p>Nada. Es gratis y no tiene anuncios.</p></details>
+    <details><summary>¿Tengo que usar todo?</summary><p>No. Al empezar eliges qué quieres lograr y solo aparece eso. Después lo cambias en Ajustes.</p></details>
+    <details><summary>¿Cómo se instala?</summary><p>Ábrela en el navegador. En iPhone toca Compartir y Agregar a inicio. En Android, el menú y Agregar a la pantalla principal. Queda como cualquier app.</p></details>
+    <details><summary>¿Necesito una cuenta?</summary><p>Para competir con tus amigos y no perder tu avance, sí. También puedes seguir sin cuenta: todo se queda solo en ese teléfono.</p></details>
+    <details><summary>¿Sirve en Android?</summary><p>Sí. El bloqueo de redes y el widget son solo para iPhone.</p></details>
+    <details><summary>¿Quién ve el video de la cámara?</summary><p>Nadie. Se analiza en tu teléfono, no se guarda y no se manda. Solo queda el número, por ejemplo 20 lagartijas.</p></details>
+    <details><summary>¿Qué ven mis amigos?</summary><p>Solo quien tú aceptes ve tu apodo, tu nivel, tu racha, tus récords y tus números de entreno. Tu dinero no lo ve nadie más.</p></details>
+    <details><summary>¿Necesito un Garmin?</summary><p>No, con el teléfono basta. Si tienes uno, pones Bambú en el reloj, pegas tu código en Garmin Connect y queda conectado. Está en pruebas con el Forerunner 170 y todavía no sale en la tienda de Garmin.</p></details>
+  </div>
+  <p class="pie-nota">Las pantallas usan datos de ejemplo.</p>
+</section>
+
+<section class="tramo cierre" id="duerme" data-dice="Buenas noches." data-animo="sueno" data-cielo="noche" data-nombre-hora="Duerme" data-tono="cielo">
+  <div class="centro">
+    <p class="cinta">Duerme</p>
+    <h2 data-sube>Mañana, <em>otra vez.</em></h2>
+    <a class="boton grande" data-abrir href="https://tuagentedeia.com/bambu/">Abrir Bambú</a>
+    <p class="bajada">Gratis y sin anuncios. También abre sin señal.</p>
+  </div>
+  <div class="actor" data-vive><button type="button" class="brote" id="brote-final" aria-label="Tocar a Brote"></button></div>
+  <div class="gigante" aria-hidden="true"><img class="solo-k" src="assets/logo-kiki.svg" alt="" loading="lazy"><img class="solo-g" src="assets/logo-gael.svg" alt="" loading="lazy"></div>
+  <div class="suelo solo-kiki" aria-hidden="true"><svg class="pasto" preserveAspectRatio="none"></svg><i></i></div>
+  <nav class="legales" aria-label="Legales"><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="borrar-cuenta.html">Borrar cuenta</a></nav>
+</section>
+
+</main>
+</body>
+</html>
