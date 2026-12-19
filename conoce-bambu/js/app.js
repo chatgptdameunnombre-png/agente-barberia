@@ -1,6 +1,6 @@
 (() => {
   const R = document.documentElement, $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)]
-  const calmado = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const calmado = matchMedia('(prefers-reduced-motion: reduce)').matches, dedo = !calmado && matchMedia('(pointer: coarse)').matches
   const G = window.gsap, ST = window.ScrollTrigger
   const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mez = (a, b, t) => a + (b - a) * t, tramo = (p, a, b) => lim((p - a) / (b - a))
   const pon = (el, t) => { if (el && el.textContent !== t) el.textContent = t }
@@ -152,7 +152,10 @@
   const tramoDe = s => { const i = secciones.indexOf(s), t = tope[i], H = (tope[i + 1] ?? document.body.scrollHeight) - t; return [t, H, H - innerHeight] }
   const guarda = () => { const [t, H, r] = tramoDe(actual), d = scrollY - t; lugar = [actual, ...(r < innerHeight * .5 ? [3, d / H] : d < 0 ? [0, d / innerHeight] : d > r ? [2, (d - r) / innerHeight] : [1, d / r])] }
   const vuelve = ([s, z, v]) => { const [t, H, r] = tramoDe(s); scrollTo({ top: [t + v * innerHeight, t + v * Math.max(0, r), t + Math.max(0, r) + v * innerHeight, t + v * H][z], behavior: 'instant' }) }
+  const firme = (s, top) => { const i = document.createElement('i'); i.className = 'parada'; i.style.top = top; s.append(i); return i }
+  const largas = dedo ? ['#redes', '#dia', '#dudas'].map(q => ({ s: $(q), n: 0, marcas: [] })) : []
   const mide = () => {
+    largas.forEach(o => { const v = $('.fijo').offsetHeight, sobra = o.s.offsetHeight - v, n = sobra > v * .13 ? Math.ceil(sobra / (v * .85)) : 0; if (n === o.n) return; o.n = n; o.s.classList.toggle('larga', n > 0); while (o.marcas.length < n) o.marcas.push(firme(o.s, 0)); o.marcas.forEach((m, i) => { m.style.top = `calc((100% - 100svh) * ${Math.min(1, (i + 1) / Math.max(1, n))})` }) })
     tope = secciones.map(s => s.getBoundingClientRect().top + scrollY); gMide(); if (estilo() !== 'kiki') return
     const p = escenario.style.getPropertyValue('--p'); escenario.style.setProperty('--p', 0)
     const r = inicio.getBoundingClientRect(), a = escenario.getBoundingClientRect(), e = r.width / 630
@@ -311,7 +314,7 @@
   }
   document.addEventListener('click', e => {
     const a = e.target.closest?.('a[href^="#"]'), s = a && !a.matches('.marca') && document.getElementById(a.hash.slice(1)); if (!s || e.metaKey || e.ctrlKey || e.shiftKey) return
-    e.preventDefault(); const r = s.getBoundingClientRect(); history.pushState(null, '', a.hash); scrollTo({ top: r.top + scrollY + (calmado ? 0 : (r.height - innerHeight) * (a.dataset.f ?? 0)), behavior: calmado ? 'instant' : 'smooth' })
+    e.preventDefault(); const r = s.getBoundingClientRect(); history.pushState(null, '', a.hash); const esc = guion.find(g => g.s === s), f = +(a.dataset.f ?? 0), m = esc && esc.marcas[Math.max(0, esc.pasos.findIndex(x => x[0] >= f))]; scrollTo({ top: m ? m.getBoundingClientRect().top + scrollY : r.top + scrollY + (calmado ? 0 : (r.height - innerHeight) * f), behavior: calmado ? 'instant' : 'smooth' })
   })
 
   const platoT = $('#plato'), dPasos = $$('#d-pasos li'), come = $$('.fz-come li'), enPlato = $$('.pl-va'), tiempos = $$('.fz-falta li')
@@ -357,8 +360,56 @@
   const ESCENAS = [['#como', como], ['#comida', comida], ['#finanzas', finanzas], ['#mente', mente], ['#entrena', entrena], ['#pantallas', pantallas], ['#racha', racha], ['#garmin', garmin], ['#amigos', amigos], ['#que-es', lema, 'top 78%', 'center 46%']]
   const estado = new Map()
   const corre1 = (f, p) => { estado.set(f, p); f(p) }
+  const PARADAS = {
+    '#que-es': [[1, 2.6]],
+    '#como': [[.795, 4.4], [1, 1.5]],
+    '#entrena': [[.265, 5.2], [.415, 2.6], [.875, 6.6], [1, .9]],
+    '#comida': [[.332, 1.8], [.665, 2.2], [1, 2.4]],
+    '#pantallas': [[.275, 2.2], [.475, 1.6], [.755, 3.4], [1, 2.6]],
+    '#finanzas': [[.249, 2.4], [.499, 2.1], [.749, 2.2], [1, 2.4]],
+    '#mente': [[.332, 2.2], [.665, 2], [1, 1.8]],
+    '#garmin': [[.219, 2.2], [.419, 1.9], [.619, 2.2], [1, 3.8]],
+    '#amigos': [[.5, 2.4], [1, 2.6]],
+    '#racha': [[.46, 2.8], [1, 3.2]]
+  }
+  const guion = []
+  const pone = () => {
+    R.dataset.dedo = ''
+    ESCENAS.forEach(([q, f]) => {
+      const s = $(q), pasos = PARADAS[q]; s.style.setProperty('--n', pasos.length)
+      guion.push({ s, f, pasos, marcas: s.matches('.alto') ? pasos.map((_, i) => firme(s, `calc(${i} * var(--paso))`)) : [s], p: 0 })
+    })
+  }
+  let corriendo = false, reloj0 = 0
+  const parada = e => {
+    const r = e.s.getBoundingClientRect(), h = innerHeight
+    if (r.top >= h) return -2
+    if (r.bottom <= 0) return 99
+    if (r.top > h * .45) return -1
+    let k = 0; e.marcas.forEach((m, i) => { if (i && m.getBoundingClientRect().top <= (m.offsetTop - e.marcas[i - 1].offsetTop) / 2) k = i }); return k
+  }
+  const late = t => {
+    const dt = Math.min(.05, (t - reloj0) / 1000 || .016); reloj0 = t; let sigue = false
+    guion.forEach(e => {
+      const k = parada(e), fin = e.pasos.length - 1, meta = k < 0 ? 0 : e.pasos[Math.min(k, fin)][0]
+      if (e.p === meta) return
+      if (k === -2 || k === 99) { e.p = meta; return corre1(e.f, meta) }
+      const baja = meta > e.p, j = baja ? e.pasos.findIndex(x => x[0] > e.p) : e.pasos.findIndex(x => x[0] >= e.p), de = j ? e.pasos[j - 1][0] : 0, [a, dura] = e.pasos[j]
+      const v = baja ? (a - de) / (k > j ? Math.min(.8, dura / 3) : dura) : (a - de) / Math.min(1, dura * .5) * (k < j - 1 ? 2.5 : 1)
+      e.p = baja ? Math.min(meta, e.p + v * dt) : Math.max(meta, e.p - v * dt); corre1(e.f, e.p); if (e.p !== meta) sigue = true
+    })
+    if (sigue) requestAnimationFrame(late); else corriendo = false
+  }
+  const anda = () => { if (!dedo || corriendo) return; corriendo = true; requestAnimationFrame(t => { reloj0 = t; late(t) }) }
+  const cerca = () => { if (!dedo) return null; const d = e => Math.abs(e.getBoundingClientRect().top), m = $$('.parada, main > section:not(.alto)').reduce((a, b) => d(b) < d(a) ? b : a); return d(m) > innerHeight * .12 ? null : m }
+  const sujeta = m => {
+    if (!m) return
+    const va = () => { const t = m.getBoundingClientRect().top; if (Math.abs(t) > 1) scrollTo({ top: t + scrollY, behavior: 'instant' }) }
+    va(); requestAnimationFrame(() => { va(); requestAnimationFrame(va) }); [90, 240, 420].forEach(t => setTimeout(va, t))
+  }
   const arranca = () => {
     if (calmado) return ESCENAS.forEach(([, f]) => corre1(f, 1))
+    if (dedo) { pone(); ESCENAS.forEach(([, f]) => corre1(f, 0)); return addEventListener('scroll', anda, { passive: true }) }
     ESCENAS.forEach(([s, f, a = 'top top', z = 'bottom bottom']) => {
       corre1(f, 0)
       if (G && ST) { const o = { p: 0 }; G.to(o, { p: 1, ease: 'none', onUpdate: () => corre1(f, o.p), scrollTrigger: { trigger: s, start: a, end: z, scrub: .45, onRefresh: q => corre1(f, q.progress) } }) }
@@ -404,10 +455,10 @@
   const cambia = (e, b) => {
     if (e === estilo()) return
     const haz = () => {
-      const s = actual ?? secciones[0], a = s.getBoundingClientRect(), f = -a.top / a.height
+      const s = actual ?? secciones[0], a = s.getBoundingClientRect(), f = -a.top / a.height, m = cerca()
       R.dataset.estilo = e; try { localStorage.setItem('bambu.landing.estilo', e) } catch { void 0 }
       const d = s.getBoundingClientRect(); scrollTo({ top: scrollY + d.top + f * d.height, behavior: 'instant' })
-      viste(); ST?.refresh()
+      viste(); ST?.refresh(); sujeta(m)
     }
     if (!document.startViewTransition || calmado) return haz()
     const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
@@ -424,10 +475,10 @@
   $$('[data-sube], [data-vive]').forEach(e => ojo && !calmado ? ojo.observe(e) : e.classList.add('ve'))
 
   if (G && ST) G.registerPlugin(ST)
-  mide(); arranca(); viste()
+  if (dedo) { arranca(); mide() } else { mide(); arranca() } viste(); anda()
   let pend = false; addEventListener('scroll', () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; alRodar() }) }, { passive: true })
   let remide = 0
-  addEventListener('resize', () => { if (innerWidth === ancho0 && Math.abs(innerHeight - alto0) < 120) return; if (ST) { clearTimeout(remide); remide = setTimeout(() => ST.refresh(), 260) } const l = lugar; ancho0 = innerWidth; alto0 = innerHeight; mide(); if (l) vuelve(l); estado.forEach((p, f) => f(p)); alRodar() })
+  addEventListener('resize', () => { if (innerWidth === ancho0 && Math.abs(innerHeight - alto0) < 120) return; if (ST) { clearTimeout(remide); remide = setTimeout(() => ST.refresh(), 260) } const l = lugar; ancho0 = innerWidth; alto0 = innerHeight; mide(); if (l) vuelve(l); sujeta(cerca()); estado.forEach((p, f) => f(p)); alRodar(); anda() })
   addEventListener('load', () => { mide(); ST?.refresh(); if (performance.getEntriesByType?.('navigation')[0]?.type === 'navigate') document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); alRodar(); ['feliz', 'susto'].forEach(m => { if (estilo() === 'mini') new Image().src = `assets/brote/${m}.webp` }) })
-  window.BAMBU_LISTO = true
+  window.BAMBU_LISTO = true; window.BAMBU_QUIETO = () => !corriendo
 })()
